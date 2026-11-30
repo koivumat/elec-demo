@@ -2,8 +2,10 @@
 
 Read this first in every session. If it disagrees with git, git wins.
 
-Last updated: steps 02 and 03 (one branch `step-02-03-process-describe`, PR
-open, not yet verified).
+Last updated: fix `fix-external-benchmarks` (PR open). Steps 00-03 verified.
+
+Workflow since 2026-11-30: the agent runs, commits, pushes and, after the
+teacher's approval in the chat, merges and tags (see notes/dev-loop.md).
 
 ## Steps
 
@@ -11,8 +13,8 @@ open, not yet verified).
 |---|---|---|---|
 | 00 | step-00-skeleton | folders, rules, notes, run_all.py, choices, setup check, tests, LaTeX stubs | verified (`verified-00-skeleton`) |
 | 01 | step-01-fetch | download FI, SE1, SE3, EE, DE day-ahead prices 2015-01-01..2026-10-31 from ENTSO-E to data/raw (CSV); needs `--fetch` | verified (`verified-01-fetch`) |
-| 02 | step-02-03-process-describe | pick zone, sample, planning day; incomplete days; anomalies; resolution; Parquet | PR open |
-| 03 | step-02-03-process-describe | yearly prices, daily spreads, upper bound of battery earnings, hour profile; comparison of all zones; figures | PR open |
+| 02 | step-02-03-process-describe | pick zone, sample, planning day; incomplete days; anomalies; resolution; Parquet | verified (`verified-02-03-process-describe`) |
+| 03 | step-02-03-process-describe | yearly prices, daily spreads, upper bound of battery earnings, hour profile; comparison of all zones; figures | verified (`verified-02-03-process-describe`); fix-external-benchmarks adds published benchmarks (PR open) |
 | 04 | step-04-tariff | household buy and sell prices: margin, transmission, electricity tax, VAT | planned |
 | 05 | step-05-battery | one-day battery optimisation (LP, with MILP as a choice), run over the sample | planned |
 | 06 | step-06-robustness | sweep the choices; do conclusions change? | planned |
@@ -54,6 +56,11 @@ Steps 02 and 03 share one branch and PR (teacher's request: the figures of
   DE 123 EUR/MWh; mean daily 2-hour spread SE1 38, SE3 89, FI 98, DE 129,
   EE 154. EE, not DE, is the high benchmark for a battery. FI has the same
   price as SE3 40 %, EE 39 %, SE1 33 % and DE 5 % of the time.
+- External benchmarks (fix-external-benchmarks): 13 of 16 published
+  figures match ours to 0.01 (DE regulator: exact for 2023-2025). Explained
+  exceptions: SE1/SE3 (published in öre incl. VAT), DE 2025 negative hours
+  (574.75 vs 573: counting of quarter-hours), FI 2025 from a secondary
+  source (40.7 vs 40.47, unexplained).
 
 ## Open questions
 

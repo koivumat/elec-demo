@@ -101,6 +101,37 @@ Mean price by hour of day per zone. EXPECT: DE dips at midday (solar) and peaks 
 
 Daily 2-hour spread per zone. The spread, not the price level, is what a battery earns from.
 
+## External benchmarks: our numbers next to published ones
+
+Published yearly figures, entered by hand in `data/external/benchmarks.csv` with the source, the link and how any unit was converted. Ours are computed the same way as the published ones: time-weighted mean price, or hours with a negative price, in each zone's own calendar year (e.g. Berlin time for DE). An empty 'ours' means the year is not complete in this run's sample.
+
+| zone | year | what | published | ours | ours minus published | source |
+|---|---|---|---|---|---|---|
+| FI | 2023 | mean price | 56.47 EUR/MWh | 56.46 | -0.01 | [ERR News (quoting Nord Pool)](https://news.err.ee/1609564663/estonia-s-electricity-prices-remained-high-in-2024-dipped-only-a-little) |
+| FI | 2024 | mean price | 45.57 EUR/MWh | 45.57 | 0.00 | [ERR News (quoting Nord Pool)](https://news.err.ee/1609564663/estonia-s-electricity-prices-remained-high-in-2024-dipped-only-a-little) |
+| FI | 2025 | mean price | 0.0407 EUR/kWh = 40.7 EUR/MWh | 40.47 | -0.23 | [euenergy.live (from ENTSO-E data)](https://euenergy.live/finland/2025) |
+| FI | 2023 | negative hours | 467 hours | 467.00 | 0.00 | [Energiateollisuus: Sahkovuosi 2024](https://energia.fi/wp-content/uploads/2025/01/Sahkovuosi-2024_20250115.pdf) |
+| FI | 2024 | negative hours | 725 hours | 725.00 | 0.00 | [Energiateollisuus: Sahkovuosi 2024](https://energia.fi/wp-content/uploads/2025/01/Sahkovuosi-2024_20250115.pdf) |
+| FI | 2024 | negative or zero hours | 900 hours | 900.00 | 0.00 | [Verkkouutiset quoting Energiateollisuus annual statistics](https://www.verkkouutiset.fi/a/nain-paljon-sahkon-hinnassa-oli-nolla-tai-negatiivisia-tunteja-viime-vuonna/) |
+| EE | 2023 | mean price | 90.79 EUR/MWh | 90.78 | -0.01 | [ERR News (quoting Nord Pool)](https://news.err.ee/1609564663/estonia-s-electricity-prices-remained-high-in-2024-dipped-only-a-little) |
+| EE | 2024 | mean price | 87.27 EUR/MWh | 87.27 | 0.00 | [ERR News (quoting Nord Pool)](https://news.err.ee/1609564663/estonia-s-electricity-prices-remained-high-in-2024-dipped-only-a-little) |
+| DE | 2023 | mean price | 95.18 EUR/MWh | 95.18 | 0.00 | [Bundesnetzagentur / SMARD: 2024 electricity market data](https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2025/20250103_SMARD.html) |
+| DE | 2024 | mean price | 78.51 EUR/MWh | 78.51 | 0.00 | [Bundesnetzagentur / SMARD: 2024 electricity market data](https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2025/20250103_SMARD.html) |
+| DE | 2025 | mean price | 89.32 EUR/MWh | 89.32 | 0.00 | [Bundesnetzagentur / SMARD: 2025 electricity market data](https://bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2026/20260104_SMARD.html) |
+| DE | 2023 | negative hours | 301 hours | 301.00 | 0.00 | [Bundesnetzagentur / SMARD: 2024 electricity market data](https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2025/20250103_SMARD.html) |
+| DE | 2024 | negative hours | 457 hours | 457.00 | 0.00 | [Bundesnetzagentur / SMARD: 2024 electricity market data](https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2025/20250103_SMARD.html) |
+| DE | 2025 | negative hours | 573 hours | 574.75 | +1.75 | [Bundesnetzagentur / SMARD: 2025 electricity market data](https://bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2026/20260104_SMARD.html) |
+| SE1 | 2024 | mean price | 35.7 ore/kWh incl. 25% VAT = 24.98 EUR/MWh | 25.05 | +0.07 | [boio.se: Elpris 2024 per elomrade](https://boio.se/el/elpris-historik/2024) |
+| SE3 | 2024 | mean price | 51.1 ore/kWh incl. 25% VAT = 35.76 EUR/MWh | 35.77 | +0.01 | [boio.se: Elpris 2024 per elomrade](https://boio.se/el/elpris-historik/2024) |
+
+EXPECT: differences of a few hundredths at most (rounding). Known exceptions, explained in the conversion column of the CSV: SE1 and SE3 are published in coarse units incl. VAT; DE 2025 negative hours (we count a negative quarter-hour as 0.25 h, the source does not say how it counts them); FI 2025 from a secondary source that does not document its method (no definition of ours gives 40.7). Any other difference means a different definition or a problem in our data.
+
+The FI negative hours come from a chart with unlabelled bars. The reading is confirmed independently: the source states 900 negative or zero hours for 2024 in words, and ours add up to exactly that.
+
+Choices change 'ours' only where they should: with known_anomalies=drop, FI 2023 shows '-', because without 2023-11-24 the year is no longer complete; price_resolution and planning_day do not change calendar-year means.
+
+The same table: `results/03_benchmarks.csv`. All links and other sources: `notes/sources.md`.
+
 ## Choices in effect
 
 | choice | value | default | first step | reason |
