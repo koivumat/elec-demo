@@ -12,6 +12,8 @@ earns at most spread(h) / 1000 EUR per day (prices are EUR/MWh). Summed
 over a year this is an upper bound before losses, taxes, fees and wear.
 """
 
+import calendar
+
 import numpy as np
 import pandas as pd
 
@@ -110,6 +112,46 @@ def equal_price_share(every, zone, other, tol=0.005):
     both = a.merge(b, on="time_utc", suffixes=("", "_other"))
     same = (both["price_eur_mwh"] - both["price_eur_mwh_other"]).abs() < tol
     return float(both.loc[same, "minutes"].sum() / both["minutes"].sum())
+
+
+# Each zone's own time zone: published yearly figures use local calendar years.
+LOCAL_TZ = {"FI": "Europe/Helsinki", "SE1": "Europe/Stockholm",
+            "SE3": "Europe/Stockholm", "EE": "Europe/Tallinn", "DE": "Europe/Berlin"}
+
+
+def calendar_year_stats(every):
+    """Per zone and local calendar year: time-weighted mean price, negative
+    hours, and hours of data (to tell whether the year is complete)."""
+    rows = []
+    for zone, g in every.groupby("zone", observed=True, sort=False):
+        year = pd.DatetimeIndex(g["time_utc"]).tz_convert(LOCAL_TZ[zone]).year
+        hours = g["minutes"].to_numpy() / 60
+        p = g["price_eur_mwh"].to_numpy()
+        frame = pd.DataFrame({"year": year, "h": hours, "ph": p * hours,
+                              "neg": np.where(p < 0, hours, 0.0),
+                              "nonpos": np.where(p <= 0, hours, 0.0)})
+        s = frame.groupby("year")[["h", "ph", "neg", "nonpos"]].sum()
+        for y, r in s.iterrows():
+            full = 366 if calendar.isleap(int(y)) else 365
+            rows.append({"zone": zone, "year": int(y), "mean_price": r.ph / r.h,
+                         "negative_hours": r.neg, "negative_or_zero_hours": r.nonpos,
+                         "hours": r.h,
+                         "complete": bool(abs(r.h - 24 * full) < 1e-9)})
+    return pd.DataFrame(rows)
+
+
+def compare_benchmarks(benchmarks, stats):
+    """Published figures next to ours; 'ours' is empty when our data does not
+    cover that whole year (e.g. outside the sample period)."""
+    ours = stats.set_index(["zone", "year"])
+    out = []
+    for _, b in benchmarks.iterrows():
+        key = (b["zone"], int(b["year"]))
+        value = np.nan
+        if key in ours.index and ours.loc[key, "complete"]:
+            value = float(ours.loc[key, b["measure"]])
+        out.append({**b.to_dict(), "ours": value, "difference": value - b["comparable"]})
+    return pd.DataFrame(out)
 
 
 def zone_hour_profile(every):

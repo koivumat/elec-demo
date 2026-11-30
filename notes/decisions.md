@@ -125,3 +125,22 @@ Every decision, dated, with who decided and why. Analysis choices also live in
   agent designed)
 - **Zone colours live in `common.ZONE_COLORS`**, shared by all figures.
   (agent)
+
+## 2026-11-30 (fix-external-benchmarks)
+
+- **External benchmarks in the step 03 report** (teacher asked). Published
+  yearly mean prices and negative hours, entered by hand in
+  `data/external/benchmarks.csv` (value as published, unit, converted
+  value, conversion, source, link, date accessed); step 03 computes ours the
+  same way (time-weighted, each zone's own calendar year) and shows both,
+  with the difference. Links and lessons in `notes/sources.md`. (teacher
+  asked, agent designed)
+- **Swedish figures converted** from öre/kWh incl. 25 % VAT with the ECB
+  2024 average 11.4325 SEK/EUR (via Suomen Pankki). (agent)
+- **FI negative hours from an unlabelled chart** are kept only because a
+  figure stated in words (900 negative or zero hours in 2024) confirms the
+  reading independently; matching our own numbers alone would be circular.
+  (agent)
+- **FI 2025 from euenergy.live kept, marked unexplained** (40.7 vs our
+  40.47; no definition of ours gives 40.7; the source does not document its
+  method). A teaching example of a secondary source disagreeing. (agent)

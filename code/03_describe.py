@@ -26,7 +26,9 @@ import pandas as pd  # noqa: E402
 
 import describe_tools as dt  # noqa: E402
 import fetch_tools as ft  # noqa: E402
-from common import ZONE_COLORS, Report, output_dir, rel, run, say, start_step  # noqa: E402
+from common import ROOT, ZONE_COLORS, Report, output_dir, rel, run, say, start_step  # noqa: E402
+
+BENCHMARKS = ROOT / "data" / "external" / "benchmarks.csv"
 
 STEP = "03_describe"
 BLUE = "#257de0"
@@ -227,6 +229,51 @@ def zones_section(rep, every, zone, figs):
         rep.text(text)
 
 
+def benchmarks_section(rep, every, results):
+    """Our yearly figures next to figures published by others."""
+    benchmarks = pd.read_csv(BENCHMARKS, dtype={"zone": str})
+    table = dt.compare_benchmarks(benchmarks, dt.calendar_year_stats(every))
+    table.round(4).to_csv(results / "03_benchmarks.csv", index=False, lineterminator="\n")
+
+    rep.heading("External benchmarks: our numbers next to published ones")
+    rep.text(f"Published yearly figures, entered by hand in `{rel(BENCHMARKS)}` with "
+             "the source, the link and how any unit was converted. Ours are "
+             "computed the same way as the published ones: time-weighted mean "
+             "price, or hours with a negative price, in each zone's own calendar "
+             "year (e.g. Berlin time for DE). An empty 'ours' means the year is "
+             "not complete in this run's sample.")
+    what_names = {"mean_price": "mean price", "negative_hours": "negative hours",
+                  "negative_or_zero_hours": "negative or zero hours"}
+    rows = []
+    for _, r in table.iterrows():
+        unit = "EUR/MWh" if r["measure"] == "mean_price" else "h"
+        published = f"{r['published']:g} {r['published_unit']}"
+        if r["comparable"] != r["published"] or r["published_unit"] not in ("EUR/MWh", "hours"):
+            published += f" = {r['comparable']:g} {unit}"
+        diff = r["difference"]
+        diff_text = "-" if pd.isna(diff) else ("0.00" if abs(diff) < 0.005 else f"{diff:+.2f}")
+        rows.append([r["zone"], int(r["year"]), what_names[r["measure"]], published,
+                     fmt(r["ours"]), diff_text, f"[{r['source']}]({r['url']})"])
+    rep.table(["zone", "year", "what", "published", "ours", "ours minus published",
+               "source"], rows)
+    rep.text("EXPECT: differences of a few hundredths at most (rounding). Known "
+             "exceptions, explained in the conversion column of the CSV: SE1 and "
+             "SE3 are published in coarse units incl. VAT; DE 2025 negative hours "
+             "(we count a negative quarter-hour as 0.25 h, the source does not say "
+             "how it counts them); FI 2025 from a secondary source that does not "
+             "document its method (no definition of ours gives 40.7). Any other "
+             "difference means a different definition or a problem in our data.")
+    rep.text("The FI negative hours come from a chart with unlabelled bars. The "
+             "reading is confirmed independently: the source states 900 negative "
+             "or zero hours for 2024 in words, and ours add up to exactly that.")
+    rep.text("Choices change 'ours' only where they should: with "
+             "known_anomalies=drop, FI 2023 shows '-', because without 2023-11-24 "
+             "the year is no longer complete; price_resolution and planning_day "
+             "do not change calendar-year means.")
+    rep.text(f"The same table: `{rel(results / '03_benchmarks.csv')}`. All links "
+             "and other sources: `notes/sources.md`.")
+
+
 # -------------------------------------------------------------------- main
 
 
@@ -352,7 +399,9 @@ def main():
 
     src_all = src.with_name("prices_all_zones.parquet")
     if src_all.exists():
-        zones_section(rep, pd.read_parquet(src_all), zone, figs)
+        every = pd.read_parquet(src_all)
+        zones_section(rep, every, zone, figs)
+        benchmarks_section(rep, every, results)
 
     rep.choices_in_effect(settings)
     rep.heading("What a person should check")

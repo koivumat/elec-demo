@@ -121,6 +121,7 @@ Everything must stay readable for students new to git, tests and the terminal.
 | `tests/` | pytest tests |
 | `data/raw/` | API downloads as CSV, one file per zone and year, committed (open and diff them) |
 | `data/processed/` | cleaned data as Parquet (types and time zones survive) |
+| `data/external/` | figures published by others, entered by hand with source and link (e.g. `benchmarks.csv`) |
 | `checks/` | check reports `NN_name.md` |
 | `results/` | tables and numbers for the paper |
 | `figures/` | figures for the paper and slides |
@@ -168,3 +169,4 @@ Everything must stay readable for students new to git, tests and the terminal.
 - `notes/decisions.md`: every decision, dated, with the reason. Anything
   decided in chat goes into a file, never only into the chat.
 - `notes/dev-loop.md`: the standard command sequence.
+- `notes/sources.md`: external sources and links; benchmarks we compare with.
