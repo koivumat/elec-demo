@@ -30,6 +30,10 @@ Everything must stay readable for students new to git, tests and the terminal.
   repository.) Changes reach `main` only by merging an approved PR.
 - The agent's workspace cannot reach the ENTSO-E API. A step that must
   download new data needs the teacher's computer (see notes/dev-loop.md).
+- The agent's workspace can push branches and merge approved PRs, but its
+  proxy refuses deleting branches and creating tags (HTTP 403, found on
+  2026-11-30). The agent does not try to work around this; the teacher does
+  both on GitHub.
 
 ## Branches, pull requests, tags
 
@@ -38,16 +42,16 @@ Everything must stay readable for students new to git, tests and the terminal.
   When the teacher asks to do two steps together: one branch
   `step-NN-MM-name` and one tag `verified-NN-MM-name` (steps 02-03 did this).
 - Merge with a merge commit (not squash), so the history shows each PR.
-- After merging, the agent deletes the branch and tags the verified state
-  `verified-NN-name` (fixes get no tag). If the agent cannot create the tag,
-  the teacher does it on GitHub. A tag never has the same name as a branch.
-  Tags are the lecture safety net.
+- After the agent has merged, the teacher deletes the branch (button
+  **Delete branch** on the PR page) and tags the verified state
+  `verified-NN-name` on GitHub (fixes get no tag). A tag never has the same
+  name as a branch. Tags are the lecture safety net.
 
 ## The loop, and commands
 
 - The standard loop is written down in `notes/dev-loop.md`: agent builds
   and runs, teacher reviews on GitHub and approves in the chat, agent
-  merges, deletes the branch and tags.
+  merges, teacher deletes the branch and tags on GitHub.
 - Every PR description says what the teacher should check, with links to
   the check reports and figures as they render on GitHub, so the PR on its
   own is enough to review it.

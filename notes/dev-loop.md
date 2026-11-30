@@ -31,11 +31,16 @@ description says what to check, with links.
 **3. Teacher approves in the chat**, e.g. "PR 5 approved, merge". Approval is
 for that PR only.
 
-**4. Agent merges** with a merge commit, deletes the branch and tags the
-verified state `verified-NN-name` (fixes get no tag). If the agent cannot
-create the tag, it says so, and the teacher creates it on GitHub: the
-repository's **Releases**, then **Draft a new release**, then
-**Choose a tag**: type `verified-NN-name`, target `main`, then **Publish**.
+**4. Agent merges** with a merge commit.
+
+**5. Teacher cleans up on GitHub** (the agent's workspace is not allowed to
+delete branches or create tags):
+
+- On the PR page, click **Delete branch**.
+- For a step (not a fix), tag the verified state: the repository's
+  **Releases**, then **Draft a new release**, then **Choose a tag**: type
+  `verified-NN-name`, target `main`, title the same, then
+  **Publish release**.
 
 To go back to a verified state in a lecture: on GitHub choose the tag in the
 branch menu (**Tags**), or with git: `git switch --detach verified-NN-name`
