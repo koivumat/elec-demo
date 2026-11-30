@@ -160,3 +160,9 @@ Every decision, dated, with who decided and why. Analysis choices also live in
   EXPECT and SEE, nothing reaches `main` without the teacher's approval.
   What is lost for now: the teacher's independent rerun on another computer
   (steps 02-03 showed byte-identical outputs on both machines). (agent)
+- **Correction, same day:** the agent's proxy refuses deleting branches and
+  creating tags (HTTP 403 via the GitHub API and via git; found when
+  cleaning up after PR #4). The agent merges approved PRs; the teacher
+  deletes the branch and tags on GitHub (buttons, no git needed). The
+  branch `fix-external-benchmarks` was left for the teacher to delete.
+  (agent, reported to teacher)

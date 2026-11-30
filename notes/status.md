@@ -2,10 +2,12 @@
 
 Read this first in every session. If it disagrees with git, git wins.
 
-Last updated: fix `fix-external-benchmarks` (PR open). Steps 00-03 verified.
+Last updated: fix `fix-dev-loop-limits` (PR open). Steps 00-03 verified;
+fix-external-benchmarks merged (PR #4).
 
 Workflow since 2026-11-30: the agent runs, commits, pushes and, after the
-teacher's approval in the chat, merges and tags (see notes/dev-loop.md).
+teacher's approval in the chat, merges; the teacher deletes the branch and
+tags on GitHub (see notes/dev-loop.md).
 
 ## Steps
 
@@ -14,7 +16,7 @@ teacher's approval in the chat, merges and tags (see notes/dev-loop.md).
 | 00 | step-00-skeleton | folders, rules, notes, run_all.py, choices, setup check, tests, LaTeX stubs | verified (`verified-00-skeleton`) |
 | 01 | step-01-fetch | download FI, SE1, SE3, EE, DE day-ahead prices 2015-01-01..2026-10-31 from ENTSO-E to data/raw (CSV); needs `--fetch` | verified (`verified-01-fetch`) |
 | 02 | step-02-03-process-describe | pick zone, sample, planning day; incomplete days; anomalies; resolution; Parquet | verified (`verified-02-03-process-describe`) |
-| 03 | step-02-03-process-describe | yearly prices, daily spreads, upper bound of battery earnings, hour profile; comparison of all zones; figures | verified (`verified-02-03-process-describe`); fix-external-benchmarks adds published benchmarks (PR open) |
+| 03 | step-02-03-process-describe | yearly prices, daily spreads, upper bound of battery earnings, hour profile; comparison of all zones; figures | verified (`verified-02-03-process-describe`); published benchmarks added by fix-external-benchmarks (PR #4, merged) |
 | 04 | step-04-tariff | household buy and sell prices: margin, transmission, electricity tax, VAT | planned |
 | 05 | step-05-battery | one-day battery optimisation (LP, with MILP as a choice), run over the sample | planned |
 | 06 | step-06-robustness | sweep the choices; do conclusions change? | planned |
