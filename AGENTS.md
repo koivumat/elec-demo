@@ -18,12 +18,18 @@ Everything must stay readable for students new to git, tests and the terminal.
 
 ## Roles and limits
 
-- The teacher works through a chat with the agent and has GitHub access.
-- The agent's workspace cannot reach the ENTSO-E API and cannot push tags.
-  Steps that download data run on the teacher's computer. The teacher tags.
-- The agent may push branches and open pull requests. It never commits to
-  `main`. (One exception, logged in notes/decisions.md: the first commit that
-  created `main` in the empty repository.)
+- The teacher works through a chat with the agent and reviews on GitHub.
+- The agent writes the code, runs the tests and `run_all.py`, commits code
+  and outputs, pushes the branch and opens the pull request. Since
+  2026-11-30 (teacher's request: git on the teacher's computer needs
+  setting up) the agent also merges, but **only after the teacher's
+  explicit approval in the chat for that pull request**. Approval is per
+  PR; it never carries over to the next one.
+- The agent never commits to `main` directly. (One exception, logged in
+  notes/decisions.md: the first commit that created `main` in the empty
+  repository.) Changes reach `main` only by merging an approved PR.
+- The agent's workspace cannot reach the ENTSO-E API. A step that must
+  download new data needs the teacher's computer (see notes/dev-loop.md).
 
 ## Branches, pull requests, tags
 
@@ -31,23 +37,24 @@ Everything must stay readable for students new to git, tests and the terminal.
   Small fixes between steps: branch `fix-short-name`.
   When the teacher asks to do two steps together: one branch
   `step-NN-MM-name` and one tag `verified-NN-MM-name` (steps 02-03 did this).
-- Merge with "Create a merge commit" (not squash), so `git branch -d` works.
-- After merging, the teacher deletes the branch and tags the verified state
-  `verified-NN-name`. A tag never has the same name as a branch.
+- Merge with a merge commit (not squash), so the history shows each PR.
+- After merging, the agent deletes the branch and tags the verified state
+  `verified-NN-name` (fixes get no tag). If the agent cannot create the tag,
+  the teacher does it on GitHub. A tag never has the same name as a branch.
   Tags are the lecture safety net.
 
-## Exact commands, always
+## The loop, and commands
 
-- The teacher uses Windows with two terminals in the project folder:
-  **PY** (Anaconda Prompt, `cmd` syntax) and **GIT**.
-- Every chat turn that hands work to the teacher ends with the exact
-  commands to run, in order, ready to copy and paste, in blocks labelled
-  PY or GIT.
-- Every PR description contains the same commands, so the PR on its own is
-  enough to verify and merge it.
-- The sequence stays the same from step to step. It is written down in
-  `notes/dev-loop.md`; PRs copy it with `NN-name` filled in and say what is
-  different, if anything (`--fetch`, `--latex`, expected changed files).
+- The standard loop is written down in `notes/dev-loop.md`: agent builds
+  and runs, teacher reviews on GitHub and approves in the chat, agent
+  merges, deletes the branch and tags.
+- Every PR description says what the teacher should check, with links to
+  the check reports and figures as they render on GitHub, so the PR on its
+  own is enough to review it.
+- The teacher may still run things locally (Windows, Anaconda Prompt =
+  **PY**, cmd syntax). When the agent hands the teacher anything to run, it
+  gives the exact commands, in order, ready to copy and paste, in labelled
+  blocks.
 
 ## Human verification: check reports
 

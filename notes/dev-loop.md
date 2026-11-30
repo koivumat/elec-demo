@@ -1,30 +1,51 @@
 # The development loop
 
-Every step goes through the same loop. The agent builds a step on a branch
-`step-NN-name` and opens a pull request (PR). You check out the branch, run it,
-read the check report, merge and tag. Every PR description repeats these
-commands with `NN-name` filled in.
+Every step goes through the same loop. Since 2026-11-30 the agent does all
+the git work (the teacher's computer needs git set up); the teacher reviews
+and decides. Nothing reaches `main` without the teacher's approval in the
+chat.
 
-You need two terminal windows, both in the project folder:
+## The standard loop
 
-- **PY**: Anaconda Prompt (Windows `cmd` syntax)
-- **GIT**: any terminal with git (Git Bash or cmd)
-
-## The standard sequence
-
-**1. Get the branch (GIT)**
+**1. Agent builds and runs.** On a branch `step-NN-name` (or `fix-short-name`)
+the agent writes the code, then runs, in its own workspace:
 
 ```
-git switch main
-git pull
-git switch step-NN-name
-git pull
+python -m pytest
+python run_all.py
 ```
 
-(The last `git pull` matters when the agent has pushed fixes to a branch you
-already have.)
+It commits the code **and** the outputs (check reports, figures, results,
+processed data), pushes the branch and opens a pull request (PR). The PR
+description says what to check, with links.
 
-**2. Install, test, run (PY)**
+**2. Teacher reviews on GitHub.** Open the PR, tab **Files changed**:
+
+- Read the check reports `checks/NN_name.md`. Click **...** then **View file**
+  to see a report rendered, with its figures. Compare EXPECT with SEE.
+- Look at the code and the diff of the outputs: a changed report means
+  changed results.
+- Ask questions or request changes in the chat. The agent pushes fixes to
+  the same branch and says what changed.
+
+**3. Teacher approves in the chat**, e.g. "PR 5 approved, merge". Approval is
+for that PR only.
+
+**4. Agent merges** with a merge commit, deletes the branch and tags the
+verified state `verified-NN-name` (fixes get no tag). If the agent cannot
+create the tag, it says so, and the teacher creates it on GitHub: the
+repository's **Releases**, then **Draft a new release**, then
+**Choose a tag**: type `verified-NN-name`, target `main`, then **Publish**.
+
+To go back to a verified state in a lecture: on GitHub choose the tag in the
+branch menu (**Tags**), or with git: `git switch --detach verified-NN-name`
+(and `git switch main` to return).
+
+## Running it yourself (optional, no git needed)
+
+To check that the outputs come out the same on your computer: on GitHub,
+choose the branch, click **Code** then **Download ZIP**, unzip it, and in
+**PY** (Anaconda Prompt) go to the unzipped folder:
 
 ```
 conda activate elec
@@ -33,66 +54,35 @@ python -m pytest
 python run_all.py
 ```
 
-Steps that download data say so in their PR, and use `python run_all.py --fetch`
-on the last line instead. Steps that change the paper or slides add `--latex`.
+The reports in `checks/` should then be the same as in the PR. Nothing you
+change in the ZIP copy goes anywhere; tell the agent in the chat what you saw.
 
-**3. Look at what changed (GIT)**
+## Steps that download new data
 
-```
-git status
-git diff --stat
-```
+The agent's workspace cannot reach ENTSO-E. When a step needs new data:
 
-Then read the check report `checks/NN_name.md` (in your editor or on GitHub,
-in the PR's "Files changed" tab). Compare EXPECT with SEE.
+1. Download the branch as a ZIP (above) and copy your `.env` into the
+   unzipped folder.
+2. In **PY**, in that folder:
 
-**4. Commit your verified outputs (GIT), only if step 3 listed changed files**
+   ```
+   conda activate elec
+   python run_all.py --fetch
+   ```
 
-Changed files after a run are the results from your computer (downloaded
-data, a report that now says your key was found). If they look right:
+3. Attach the new files from `data/raw/` (the PR says which) and
+   `checks/01_fetch.md` to the chat. The agent commits them to the branch.
 
-```
-git add checks data results figures variants paper slides
-git commit -m "Verified outputs from local run"
-git push
-```
-
-If `git status` said "nothing to commit, working tree clean", skip this block.
-If a file changed that you did not expect, stop and ask in the chat.
-
-**5. Merge on GitHub**
-
-Open the PR, click **Merge pull request** using **Create a merge commit**
-(not squash), and confirm. Do not click "Delete branch" there; step 6 does it.
-
-**6. Clean up and tag (GIT)**
-
-```
-git switch main
-git pull
-git branch -d step-NN-name
-git push origin --delete step-NN-name
-git tag verified-NN-name
-git push origin verified-NN-name
-```
-
-The tag `verified-NN-name` marks a state you checked yourself. To go back to
-it in a lecture: `git switch --detach verified-NN-name` (and `git switch main`
-to return).
-
-Small fixes between steps use a branch `fix-short-name` and the same loop,
-without a tag.
+Files already in `data/raw/` are never downloaded again, so only the new
+ones are fetched.
 
 ## First-time setup (once per computer)
 
-**GIT**: clone the project into the folder where you keep projects:
+Get the project: on GitHub, **Code** then **Download ZIP**, and unzip it
+(or, with git: `git clone https://github.com/koivumat/elec-demo.git`).
 
-```
-git clone https://github.com/koivumat/elec-demo.git
-cd elec-demo
-```
-
-**PY**: go to the same folder (`cd` to it), then create the environment:
+In **PY**, go to the project folder (`cd` to it), then create the
+environment:
 
 ```
 conda create -n elec python=3.13 -y
@@ -102,9 +92,9 @@ copy .env.example .env
 notepad .env
 ```
 
-In Notepad, replace `your-token-here` with your ENTSO-E token and save. (Or copy
-an existing `.env` from another project into this folder.) The file `.env` is
-never committed; git ignores it.
+In Notepad, replace `your-token-here` with your ENTSO-E token and save. (Or
+copy an existing `.env` from another project into this folder.) The file
+`.env` is never committed; git ignores it.
 
 Then check everything with:
 
@@ -125,5 +115,14 @@ pip install -r requirements.txt
 ```
 
 On macOS or Linux use `python3.13 -m venv .venv` and `source .venv/bin/activate`.
-After that, the loop is the same, with `.venv\Scripts\activate` in place of
+After that, everything is the same, with `.venv\Scripts\activate` in place of
 `conda activate elec`.
+
+## The earlier loop (teacher runs git), for when git works again
+
+Steps 00-03 used this loop: the teacher checked out the branch
+(`git switch step-NN-name`, `git pull`), ran the tests and
+`python run_all.py`, committed changed outputs, merged on GitHub, then
+deleted the branch and tagged (`git tag verified-NN-name`,
+`git push origin verified-NN-name`). It is in the git history of this file
+(tag `verified-02-03-process-describe`).

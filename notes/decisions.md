@@ -144,3 +144,19 @@ Every decision, dated, with who decided and why. Analysis choices also live in
 - **FI 2025 from euenergy.live kept, marked unexplained** (40.7 vs our
   40.47; no definition of ours gives 40.7; the source does not document its
   method). A teaching example of a secondary source disagreeing. (agent)
+
+## 2026-11-30 (workflow change)
+
+- **The agent does the git work; the teacher reviews and approves.** The
+  teacher's computer needs git set up, so from now on the agent runs the
+  tests and `run_all.py`, commits code and outputs, pushes, opens the PR,
+  and, **only after the teacher's explicit approval in the chat for that
+  PR**, merges (merge commit), deletes the branch and tags. The teacher
+  reviews in GitHub's "Files changed" tab; local runs are optional (ZIP
+  download, no git needed). Steps that need new downloads: the teacher runs
+  `--fetch` in a ZIP copy and attaches the new files to the chat. Written
+  down in AGENTS.md and notes/dev-loop.md. (teacher)
+- What stays the same: one branch and one PR per step, check reports with
+  EXPECT and SEE, nothing reaches `main` without the teacher's approval.
+  What is lost for now: the teacher's independent rerun on another computer
+  (steps 02-03 showed byte-identical outputs on both machines). (agent)

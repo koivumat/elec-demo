@@ -4,6 +4,9 @@ Read this first in every session. If it disagrees with git, git wins.
 
 Last updated: fix `fix-external-benchmarks` (PR open). Steps 00-03 verified.
 
+Workflow since 2026-11-30: the agent runs, commits, pushes and, after the
+teacher's approval in the chat, merges and tags (see notes/dev-loop.md).
+
 ## Steps
 
 | step | branch | what | status |
