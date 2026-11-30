@@ -45,6 +45,8 @@ STEPS = [
     Step("01", "fetch", needs_api=True, uses_choices=False),
     Step("02", "process"),
     Step("03", "describe"),
+    Step("04", "tariff"),
+    Step("05", "battery"),
 ]
 
 LATEX_FILES = [("paper", "paper.tex"), ("slides", "slides.tex")]

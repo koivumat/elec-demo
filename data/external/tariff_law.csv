@@ -1,0 +1,7 @@
+item,valid_from,valid_to,value,unit,source,url,accessed
+vat,2021-01-01,2022-11-30,0.24,share,Finnish general VAT rate (applies to electricity),https://vm.fi/-/sahkon-ja-henkilokuljetusten-arvonlisaveroa-alennetaan,2026-11-30
+vat,2022-12-01,2023-04-30,0.10,share,Temporary VAT cut on electricity (Ministry of Finance; MTV Uutiset on the return to 24 % on 1 May),https://vm.fi/-/sahkon-ja-henkilokuljetusten-arvonlisaveroa-alennetaan,2026-11-30
+vat,2023-05-01,2024-08-31,0.24,share,VAT on electricity back to 24 % from 1 May 2023 (MTV Uutiset),https://www.mtvuutiset.fi/artikkeli/sahkon-arvonlisavero-nousee-vappupaivana-entiselle-tasolleen/8686914,2026-11-30
+vat,2024-09-01,2099-12-31,0.255,share,General VAT rate 25.5 % from 1 September 2024 (Vero; distributors' price lists state 25.5 %),https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveroprosentit/yleinen-arvonlisaverokanta-nousee-syyskuussa/,2026-11-30
+electricity_tax,2021-01-01,2026-03-31,2.253,c/kWh excl. VAT,Electricity tax class I 2.24 + strategic stockpile fee 0.013 (Vero tax rate tables 2021-2023),https://vero.fi/en/businesses-and-corporations/taxes-and-charges/excise-taxation/sahkovero/Tax-rates-on-electricity-and-certain-fuels/,2026-11-30
+electricity_tax,2026-04-01,2099-12-31,2.325,c/kWh excl. VAT,Electricity tax class I 2.24 + strategic stockpile fee 0.085 from 1 April 2026 (Vero; Caruna),https://caruna.fi/en/news/strategic-stockpile-fee-included-electricity-tax-will-increase-1-april-2026,2026-11-30
