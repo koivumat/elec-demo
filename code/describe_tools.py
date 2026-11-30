@@ -95,6 +95,19 @@ def upper_bound_table(daily):
     return out
 
 
+def typical_day(df):
+    """The day with the median 2-hour spread of the latest full year (or of
+    the latest year, if no year is full). Returns (day, spread)."""
+    days = df.groupby("day")
+    counts = pd.Series([d.year for d in days.groups]).value_counts()
+    full = [y for y, n in counts.items() if n >= 365]
+    year = max(full) if full else int(counts.index.max())
+    spreads = {d: spread(g["price_eur_mwh"].to_numpy(), g["minutes"].to_numpy(), 2)
+               for d, g in days if d.year == year}
+    s = pd.Series(spreads).sort_index().sort_values(kind="stable")
+    return s.index[len(s) // 2], float(s.iloc[len(s) // 2])
+
+
 def zone_daily(every):
     """daily_table() for each zone of the all-zones file: {zone: table}."""
     return {z: daily_table(g.drop(columns="zone"))

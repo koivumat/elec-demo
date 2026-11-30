@@ -166,3 +166,42 @@ Every decision, dated, with who decided and why. Analysis choices also live in
   deletes the branch and tags on GitHub (buttons, no git needed). The
   branch `fix-external-benchmarks` was left for the teacher to delete.
   (agent, reported to teacher)
+
+## 2026-11-30 (steps 04 and 05)
+
+- **Pure grid arbitrage** (teacher): the battery only buys from and sells to
+  the grid; no household load.
+- **Steps 04 and 05 in one branch and PR** (`step-04-05-tariff-battery`,
+  tag `verified-04-05-tariff-battery`). (teacher)
+- **Modelling: PuLP + HiGHS** (agent proposed, teacher agreed). PuLP 4.3.1
+  has a new API (variables via `problem.add_variable(...)`, `solve()` returns
+  statistics with `.status`); written down in `code/battery_tools.py`.
+  HiGHS prints a banner on first use; hidden at file-descriptor level.
+- **One MILP per planning day**, with a binary so the battery does not charge
+  and discharge at once; the plain LP is choice `forbid_simultaneous=no`.
+  Day-ahead prices are known the day before, so planning each day with its
+  own prices is realistic. Days where no trade can pay (best sale after
+  losses and wear below the cheapest purchase) skip the solver: doing
+  nothing is provably optimal there. (agent)
+- **Tariff formula**: buy = (spot + buy margin + distribution fee +
+  electricity tax) x (1 + VAT); sell = spot - sell margin - feed-in fee.
+  Legal rates by date in `data/external/tariff_law.csv` (VAT 24 %, 10 %
+  2022-12-01..2023-04-30, 25.5 % from 2024-09-01; tax 2.253 c/kWh, 2.325
+  from 2026-04-01); distribution tariffs in
+  `data/external/distribution_tariffs.csv`. Simplification: today's
+  distribution fee and margins for every year; fixed monthly fees left out
+  (paid with or without a battery). (agent)
+- **New choices** (defaults agreed by the teacher): tariff (household),
+  distribution_tariff (caruna_general: the largest distribution company,
+  between Oulu and PKS), buy_margin 0.39 c/kWh excl. VAT (low-cost offer),
+  sell_margin 0.30 c/kWh, roundtrip_efficiency 0.90, battery 10 kWh / 5 kW,
+  soc_start empty, forbid_simultaneous yes, wear_cost 0, lifetime 15 years,
+  discount rate 4 %, headline_from 2023. (agent proposed, teacher agreed)
+- **Answer as a break-even battery price** (EUR per kWh at which discounted
+  earnings pay for the battery), so no battery price has to be assumed.
+  (agent proposed, teacher agreed)
+- **Step 05 compares all three tariffs** in its report, whatever the chosen
+  tariff, because the gap between them is the main finding. (agent)
+- **Household tariffs need dates from 2021 on** (the law table starts
+  there); a run with an earlier sample and tariff=household stops with a
+  clear message. (agent)

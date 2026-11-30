@@ -25,6 +25,19 @@ industry statistics) to news and aggregators.
 | SE1, SE3 | yearly mean price 2024 (öre/kWh incl. VAT) | [boio.se: Elpris 2024 per elområde](https://boio.se/el/elpris-historik/2024) | consumer site |
 | (SE) | EUR/SEK 2024 average 11.4325 (ECB reference rates) | [Suomen Pankki: average annual exchange rates 2024](https://suomenpankki.fi/en/statistics/interest-rates-and-exchange-rates/exchange-rates/average-annual-exchange-rates-for-the-year-2024) | central bank |
 
+## Tariffs (step 04): `data/external/tariff_law.csv`, `distribution_tariffs.csv`
+
+| what | source |
+|---|---|
+| electricity tax and strategic stockpile fee | [Vero: tax rates on electricity](https://vero.fi/en/businesses-and-corporations/taxes-and-charges/excise-taxation/sahkovero/Tax-rates-on-electricity-and-certain-fuels/), [Caruna: fee rises 1 April 2026](https://caruna.fi/en/news/strategic-stockpile-fee-included-electricity-tax-will-increase-1-april-2026) |
+| VAT 10 % on electricity 2022-12-01..2023-04-30 | [Ministry of Finance](https://vm.fi/-/sahkon-ja-henkilokuljetusten-arvonlisaveroa-alennetaan), [MTV Uutiset](https://www.mtvuutiset.fi/artikkeli/sahkon-arvonlisavero-nousee-vappupaivana-entiselle-tasolleen/8686914) |
+| distribution fees | [Caruna Oy](https://caruna.fi/en/products-and-services/home-and-real-estate/network-service-price-lists/network-service-rates-caruna), [Oulun Sähköverkko](https://production.oulunenergia.fi/globalassets/tiedostot/sahkoverkot/oes_hinnasto_01012026.pdf), [PKS Sähkönsiirto](https://pkssahkonsiirto.fi/wp-content/uploads/pkss_verkkopalveluhinnasto_01082026.pdf), [Kuopion Sähköverkko](https://www.kuopionenergia.fi/wp-content/uploads/2026/08/ke_sahkoverkon_verkkopalveluhinnasto_20260814.pdf) (2.56 c/kWh, close to Oulu; not in the table) |
+| feed-in fee 0 for small producers | [Caruna: production price list](https://caruna.fi/en/products-and-services/home-and-real-estate/network-service-price-lists/network-service-fees), Kuopio (above) |
+| buy margin | [Väre exchange electricity, 0.49 c/kWh incl. VAT](https://www.helen.fi/en/campaigns/vare/exchange-electricity), [Helen Market Price Electricity, 3.02 incl. VAT](https://helen.fi/en/electricity/electricity-products-and-prices/marketpriceelectricity) |
+| sell margin (surplus buyers deduct 0.2-0.6 c/kWh) | [STT: comparison of surplus purchase contracts, June 2024](https://www.sttinfo.fi/tiedote/70348920/sahkon-pientuotannon-ostosopimukset-vertailussa-nama-yhtiot-ostavat-ylijaamasahkoa-ilman-valityskuluja?lang=fi) |
+| EUR/SEK (benchmarks) | [Suomen Pankki](https://suomenpankki.fi/en/statistics/interest-rates-and-exchange-rates/exchange-rates/average-annual-exchange-rates-for-the-year-2024) |
+| home batteries earn mainly from reserves (sellers' estimates) | [Taloustaito: Kotiakusta rahasampo vai riskibisnes?](https://www.taloustaito.fi/koti/kotiakusta-rahasampo-vai-sittenkin-riskibisnes/) |
+
 ## Other useful sources (not in the table)
 
 - [Energiateollisuus: Sähkövuosi 2025 (PDF)](https://energia.fi/wp-content/uploads/2026/01/Sahkovuosi-2025_v1.pdf):

@@ -82,6 +82,117 @@ CHOICES = {
             reason="Keep prices as traded: hourly until 2025-09-30, 15 minutes after.",
             first_step="02_process",
         ),
+        # ---- step 04: what the household pays and gets (sources: notes/sources.md)
+        Choice(
+            name="tariff",
+            default="household",
+            alternatives=("household_no_tax", "wholesale"),
+            reason="A Finnish household pays fees, tax and VAT on what it buys; "
+                   "'wholesale' (spot both ways) is the benchmark without them.",
+            first_step="04_tariff",
+        ),
+        Choice(
+            name="distribution_tariff",
+            default="caruna_general",
+            alternatives=("caruna_night", "oulu_general", "pks_general"),
+            reason="Caruna is the largest distribution company; its fee lies between "
+                   "Oulu (low) and PKS (high). Night tariffs make charging cheaper.",
+            first_step="04_tariff",
+        ),
+        Choice(
+            name="buy_margin",
+            default="0.39",
+            alternatives=("0", "2.41"),
+            reason="Retailer's spot margin in c/kWh excl. VAT: 0.39 is a low-cost "
+                   "offer (Vare 0.49 incl. VAT), 2.41 Helen's Market Price Electricity.",
+            first_step="04_tariff",
+            open_ended=True,
+        ),
+        Choice(
+            name="sell_margin",
+            default="0.30",
+            alternatives=("0", "0.60"),
+            reason="Deducted from spot when selling, c/kWh: 0.2-0.6 is the usual "
+                   "range (2024 comparison); 0.30 is Helen's.",
+            first_step="04_tariff",
+            open_ended=True,
+        ),
+        Choice(
+            name="roundtrip_efficiency",
+            default="0.90",
+            alternatives=("0.85", "0.95"),
+            reason="Share of the charged energy that comes back out; 90 % is a common "
+                   "figure for home lithium batteries including the inverter.",
+            first_step="04_tariff",
+            open_ended=True,
+        ),
+        # ---- step 05: the battery and its economics
+        Choice(
+            name="battery_kwh",
+            default="10",
+            alternatives=("5", "20"),
+            reason="A typical home battery size.",
+            first_step="05_battery",
+            open_ended=True,
+        ),
+        Choice(
+            name="battery_kw",
+            default="5",
+            alternatives=("2.5", "10"),
+            reason="5 kW with 10 kWh fills or empties in 2 hours, matching the "
+                   "2-hour spread of step 03.",
+            first_step="05_battery",
+            open_ended=True,
+        ),
+        Choice(
+            name="soc_start",
+            default="empty",
+            alternatives=("half",),
+            reason="Each planning day starts and ends at the same charge; empty is "
+                   "the simplest and keeps days independent.",
+            first_step="05_battery",
+        ),
+        Choice(
+            name="forbid_simultaneous",
+            default="yes",
+            alternatives=("no",),
+            reason="A binary variable stops charging and discharging at once (MILP); "
+                   "'no' is the plain LP, which can burn energy at negative prices.",
+            first_step="05_battery",
+        ),
+        Choice(
+            name="wear_cost",
+            default="0",
+            alternatives=("0.02", "0.05"),
+            reason="EUR per kWh discharged; 0 because the break-even battery price "
+                   "already prices the battery. A wear cost only makes it trade less.",
+            first_step="05_battery",
+            open_ended=True,
+        ),
+        Choice(
+            name="lifetime_years",
+            default="15",
+            alternatives=("10", "20"),
+            reason="Years the battery earns, for the break-even battery price.",
+            first_step="05_battery",
+            open_ended=True,
+        ),
+        Choice(
+            name="discount_rate",
+            default="0.04",
+            alternatives=("0", "0.08"),
+            reason="Yearly rate to discount future earnings for the break-even price.",
+            first_step="05_battery",
+            open_ended=True,
+        ),
+        Choice(
+            name="headline_from",
+            default="2023",
+            alternatives=("2022",),
+            reason="The 2022 crisis year dominates averages; the headline uses the "
+                   "full years from 2023, with 2022 shown next to it.",
+            first_step="05_battery",
+        ),
     ]
 }
 
