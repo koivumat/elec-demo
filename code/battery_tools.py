@@ -23,6 +23,7 @@ import sys
 from dataclasses import dataclass
 
 import numpy as np
+import pandas as pd
 import pulp
 
 TOL = 1e-6
@@ -153,3 +154,62 @@ def break_even_price(annual_profit_eur, battery, years, rate):
     """Battery price (EUR per kWh) at which the discounted earnings over its
     life just pay for it."""
     return annual_profit_eur * annuity_factor(years, rate) / battery.kwh
+
+
+# ------------------------------------------------- many days, per year
+
+
+def run_days(prices, battery, keep_days=(), log=None, label=""):
+    """Optimise every day of a price table (columns day, minutes,
+    buy_eur_mwh, sell_eur_mwh). Returns a daily table, the schedules of
+    keep_days, and the largest physics violations over all solved days."""
+    rows, schedules = [], {}
+    worst = {"balance": 0.0, "soc_out_of_range": 0.0, "power_over_limit": 0.0,
+             "simultaneous": 0}
+    for i, (day, g) in enumerate(prices.groupby("day", sort=True)):
+        r = solve_day(g["buy_eur_mwh"].to_numpy(), g["sell_eur_mwh"].to_numpy(),
+                      g["minutes"].to_numpy(), battery)
+        if r["solved"]:
+            for key, value in check_schedule(r, g["minutes"], battery).items():
+                worst[key] = max(worst[key], value)
+        rows.append({"day": day, "solved": r["solved"],
+                     "profit_eur": round(r["profit_eur"], 6),
+                     "charged_kwh": round(r["charged_kwh"], 6),
+                     "discharged_kwh": round(r["discharged_kwh"], 6),
+                     "min_buy": float(g["buy_eur_mwh"].min())})
+        if day in keep_days:
+            schedules[day] = (g, r)
+        if log is not None and (i + 1) % 365 == 0:
+            log(f"    {label}: {i + 1} days done")
+    daily = pd.DataFrame(rows)
+    daily["year"] = daily["day"].map(lambda d: d.year)
+    daily["traded"] = daily["discharged_kwh"] > TOL
+    return daily, schedules, worst
+
+
+def yearly_table(daily, battery):
+    """Per year: days, days traded, money, energy fed in, full cycles."""
+    g = daily.groupby("year")
+    out = pd.DataFrame({
+        "days": g.size(), "days_traded": g["traded"].sum(),
+        "profit_eur": g["profit_eur"].sum(),
+        "discharged_kwh": g["discharged_kwh"].sum(),
+    })
+    out["full_cycles"] = out["discharged_kwh"] / battery.kwh
+    out["full_year"] = [days >= (366 if y % 4 == 0 else 365) for y, days in out["days"].items()]
+    return out
+
+
+def headline_mean(year_table, start_year):
+    """Mean yearly money over the full years from start_year, and those years."""
+    full = year_table[year_table["full_year"] & (year_table.index >= start_year)]
+    return float(full["profit_eur"].mean()) if len(full) else float("nan"), list(full.index)
+
+
+def top_share(daily, share=0.10):
+    """Share of all money earned on the best `share` of days."""
+    total = daily["profit_eur"].sum()
+    if total <= 0:
+        return float("nan")
+    n = max(1, int(round(share * len(daily))))
+    return float(daily["profit_eur"].nlargest(n).sum() / total)

@@ -47,6 +47,7 @@ STEPS = [
     Step("03", "describe"),
     Step("04", "tariff"),
     Step("05", "battery"),
+    Step("06", "robustness"),  # several minutes: runs ~35 scenarios
 ]
 
 LATEX_FILES = [("paper", "paper.tex"), ("slides", "slides.tex")]

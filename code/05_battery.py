@@ -41,56 +41,13 @@ def fmt(x, digits=2):
 
 
 def run_days(prices, battery, label, keep_days=()):
-    """Optimise every day. Returns a daily table and the schedules of
-    keep_days, and the largest physics violations over all solved days."""
-    rows, schedules = [], {}
-    worst = {"balance": 0.0, "soc_out_of_range": 0.0, "power_over_limit": 0.0,
-             "simultaneous": 0}
-    for i, (day, g) in enumerate(prices.groupby("day", sort=True)):
-        r = bt.solve_day(g["buy_eur_mwh"].to_numpy(), g["sell_eur_mwh"].to_numpy(),
-                         g["minutes"].to_numpy(), battery)
-        if r["solved"]:
-            for key, value in bt.check_schedule(r, g["minutes"], battery).items():
-                worst[key] = max(worst[key], value)
-        rows.append({"day": day, "solved": r["solved"],
-                     "profit_eur": round(r["profit_eur"], 6),
-                     "charged_kwh": round(r["charged_kwh"], 6),
-                     "discharged_kwh": round(r["discharged_kwh"], 6),
-                     "min_buy": float(g["buy_eur_mwh"].min())})
-        if day in keep_days:
-            schedules[day] = (g, r)
-        if (i + 1) % 365 == 0:
-            say(f"    {label}: {i + 1} days done")
-    daily = pd.DataFrame(rows)
-    daily["year"] = daily["day"].map(lambda d: d.year)
-    daily["traded"] = daily["discharged_kwh"] > bt.TOL
-    return daily, schedules, worst
+    """bt.run_days with progress messages in the terminal."""
+    return bt.run_days(prices, battery, keep_days=keep_days, log=say, label=label)
 
 
-def yearly(daily, battery):
-    g = daily.groupby("year")
-    out = pd.DataFrame({
-        "days": g.size(), "days_traded": g["traded"].sum(),
-        "profit_eur": g["profit_eur"].sum(),
-        "discharged_kwh": g["discharged_kwh"].sum(),
-    })
-    out["full_cycles"] = out["discharged_kwh"] / battery.kwh
-    out["full_year"] = [days >= (366 if y % 4 == 0 else 365) for y, days in out["days"].items()]
-    return out
-
-
-def headline(year_table, start_year):
-    full = year_table[year_table["full_year"] & (year_table.index >= start_year)]
-    return float(full["profit_eur"].mean()) if len(full) else float("nan"), list(full.index)
-
-
-def top_share(daily, share=0.10):
-    """Share of all profit earned on the best `share` of days."""
-    total = daily["profit_eur"].sum()
-    if total <= 0:
-        return float("nan")
-    n = max(1, int(round(share * len(daily))))
-    return float(daily["profit_eur"].nlargest(n).sum() / total)
+yearly = bt.yearly_table
+headline = bt.headline_mean
+top_share = bt.top_share
 
 
 # ------------------------------------------------------------- figures

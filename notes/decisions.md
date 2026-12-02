@@ -205,3 +205,33 @@ Every decision, dated, with who decided and why. Analysis choices also live in
 - **Household tariffs need dates from 2021 on** (the law table starts
   there); a run with an earlier sample and tariff=household stops with a
   clear message. (agent)
+
+## 2026-12-02 (step 06)
+
+- **Robustness design** (agent; teacher asked for the sweep and for the
+  agent's reading of what the results mean). Around the current choices:
+  every alternative of every battery, tariff and modelling choice, one at a
+  time; a most and a least favourable household case (all favourable or
+  unfavourable tariff and battery choices at once); wholesale arbitrage in
+  every zone with wear cost 0 and 0.02; lifetime, discount rate and headline
+  years only change the arithmetic, so they reuse the current run. Not
+  swept: bidding_zone under household fees (Finnish fees), sample
+  start/end (the headline years decide), incomplete_days (none in FI).
+- **In memory and in parallel.** Step 06 calls the same functions as steps
+  02, 04 and 05 (helpers moved from 05_battery.py to battery_tools.py; step
+  05's outputs unchanged, checked byte for byte) and writes no variant
+  folders. About 35 runs; several minutes.
+- **Installed battery prices for comparison** in
+  `data/external/battery_prices.csv`: Elisa 28 kWh about 500 EUR/kWh and
+  14 kWh about 621 EUR/kWh (incl. the lowest installation price), the
+  Turku study's system 667 EUR/kWh, EUPD's European average 711 EUR/kWh.
+  The cheapest is the bar a claim must clear.
+- **Claims with computed verdicts.** Each claim's verdict comes from the
+  numbers ('supported, narrowly' when the margin is under 25 %), so it
+  changes if the data or choices do; the wording is the agent's proposal for
+  the teacher to judge. Written down as a rule in AGENTS.md.
+- **The −500 day measured directly.** Dropping 2023-11-24 makes 2023 an
+  incomplete year, which silently removes 2023 from the headline average;
+  the claim therefore uses what the battery earned on that day itself. The
+  report says so next to the table. (agent, found while checking the
+  report)

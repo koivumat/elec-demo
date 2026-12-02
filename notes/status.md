@@ -2,8 +2,8 @@
 
 Read this first in every session. If it disagrees with git, git wins.
 
-Last updated: steps 04 and 05 (one branch `step-04-05-tariff-battery`, PR
-open, waiting for the teacher's approval). Steps 00-03 verified.
+Last updated: step 06 (branch `step-06-robustness`, PR open, waiting for the
+teacher's approval). Steps 00-05 verified.
 
 Workflow since 2026-11-30: the agent runs, commits, pushes and, after the
 teacher's approval in the chat, merges; the teacher deletes the branch and
@@ -17,9 +17,9 @@ tags on GitHub (see notes/dev-loop.md).
 | 01 | step-01-fetch | download FI, SE1, SE3, EE, DE day-ahead prices 2015-01-01..2026-10-31 from ENTSO-E to data/raw (CSV); needs `--fetch` | verified (`verified-01-fetch`) |
 | 02 | step-02-03-process-describe | pick zone, sample, planning day; incomplete days; anomalies; resolution; Parquet | verified (`verified-02-03-process-describe`) |
 | 03 | step-02-03-process-describe | yearly prices, daily spreads, upper bound of battery earnings, hour profile; comparison of all zones; figures | verified (`verified-02-03-process-describe`); published benchmarks added by fix-external-benchmarks (PR #4, merged) |
-| 04 | step-04-05-tariff-battery | household buy and sell prices: VAT, electricity tax, distribution fee, margins (sources in data/external) | PR open |
-| 05 | step-04-05-tariff-battery | one-day battery MILP (PuLP + HiGHS) over every day; tariffs compared; break-even battery price | PR open |
-| 06 | step-06-robustness | sweep the choices; do conclusions change? | planned |
+| 04 | step-04-05-tariff-battery | household buy and sell prices: VAT, electricity tax, distribution fee, margins (sources in data/external) | verified (`verified-04-05-tariff-battery`) |
+| 05 | step-04-05-tariff-battery | one-day battery MILP (PuLP + HiGHS) over every day; tariffs compared; break-even battery price | verified (`verified-04-05-tariff-battery`) |
+| 06 | step-06-robustness | sweep every choice, combined bounds, zones; claims with computed verdicts | PR open |
 | 07 | step-07-paper | paper and slides with results | planned |
 
 Step 04 (tariff) was added to the original plan: the gap between buying and
@@ -73,15 +73,22 @@ Steps 02 and 03 share one branch and PR (teacher's request: the figures of
   best 10 % of days. Checked alternatives: Caruna night tariff 80 EUR a
   year; wear cost 0.02 EUR/kWh cuts wholesale from 295 to 205 EUR and
   cycling by more than half.
+- Step 06, agent's run (to be reviewed by the teacher): 36 scenarios.
+  Household break-even battery price at most 222 EUR/kWh (most favourable
+  combination, 2022 included), against about 500 EUR/kWh for the cheapest
+  installed home battery found: the main claim holds in every scenario.
+  Wholesale in FI: 327 EUR/kWh (448 with 2022), narrowly below 500. EE
+  wholesale: 683 (536 with wear 0.02), above 500. Fees and taxes take 80 %
+  of the earnings. Modelling details move the answer by at most 9 %; the
+  tariff, wear cost, distribution fee and buy margin matter most.
 
 ## Open questions
 
-- What does a home battery cost installed (EUR per kWh)? Needed to compare
-  with the break-even price in the paper; find a citable source.
-- Wear cost: the default 0 lets the battery cycle freely (wholesale: about
-  two cycles a day). Should the headline use a wear cost? Look at it in the
-  robustness sweep (step 06).
+- Claims for the paper (step 07): which of step 06's claims, in which words,
+  and with which caveats? The teacher judges the agent's proposals.
+- Grid-scale battery prices (for the wholesale claim) and a check of the
+  Elisa price list close to publication; retail battery prices fall fast.
 - Distribution fees and margins are today's, applied to all years. Is that
   good enough, or should older price lists be added?
-- Possible extension: frequency reserves (FCR) with Fingrid data; reported
-  to be where Finnish home batteries actually earn.
+- Possible extensions: frequency reserves (FCR-D) with Fingrid data;
+  behind-the-meter use with a household load profile.

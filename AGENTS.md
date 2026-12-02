@@ -79,6 +79,11 @@ Everything must stay readable for students new to git, tests and the terminal.
   must see them (for example whether the API key was found). The committed
   report is the one from the teacher's run.
 
+- A report that draws conclusions (from step 06 on) states its claims with a
+  verdict computed from the numbers (supported / supported, narrowly / not
+  supported), the evidence, and what the results do not show. The wording is
+  the agent's proposal; the teacher judges it.
+
 ## Tests
 
 - Tests check invariants a machine can check; reports cover what a person
