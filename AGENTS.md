@@ -154,6 +154,11 @@ Everything must stay readable for students new to git, tests and the terminal.
   metadata so an unchanged document compiles to the same file.
 - Data source attribution (ENTSO-E Transparency Platform) appears in the
   README and the paper.
+- References live in `data/external/references.csv`, one row each, with how
+  they were checked (`verified` yes/partly/no, the page checked against, a
+  note). Details that could not be confirmed on a page are left out, not
+  filled in from memory. The check report lists every reference that is not
+  fully verified.
 
 ## Secrets
 

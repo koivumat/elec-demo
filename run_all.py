@@ -49,6 +49,7 @@ STEPS = [
     Step("05", "battery"),
     Step("06", "robustness"),  # several minutes: runs ~35 scenarios
     Step("07", "slides"),  # figures and numbers; compile with --latex
+    Step("08", "paper"),  # numbers, tables, references; compile with --latex
 ]
 
 LATEX_FILES = [("paper", "paper.tex"), ("slides", "slides.tex")]

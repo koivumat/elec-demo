@@ -2,9 +2,9 @@
 
 Read this first in every session. If it disagrees with git, git wins.
 
-Last updated: step 07 slides (branch `step-07-slides`, PR open, waiting
-for the teacher's approval). Steps 00-06 verified (06 merged by the teacher;
-not tagged yet).
+Last updated: step 08 paper (branch `step-08-paper`, PR open, waiting for
+the teacher's approval). Steps 00-07 verified (06 and 07 merged by the
+teacher; not tagged yet).
 
 Workflow since 2026-11-30: the agent runs, commits, pushes and, after the
 teacher's approval in the chat, merges; the teacher deletes the branch and
@@ -21,8 +21,8 @@ tags on GitHub (see notes/dev-loop.md).
 | 04 | step-04-05-tariff-battery | household buy and sell prices: VAT, electricity tax, distribution fee, margins (sources in data/external) | verified (`verified-04-05-tariff-battery`) |
 | 05 | step-04-05-tariff-battery | one-day battery MILP (PuLP + HiGHS) over every day; tariffs compared; break-even battery price | verified (`verified-04-05-tariff-battery`) |
 | 06 | step-06-robustness | sweep every choice, combined bounds, zones; claims with computed verdicts | verified (PR #7, merged; tag later) |
-| 07 | step-07-slides | Beamer slides: figures and numbers written by code/07_slides.py | PR open |
-| 08 | step-08-paper | the paper (LaTeX), same numbers and figures | planned |
+| 07 | step-07-slides | Beamer slides: figures and numbers written by code/07_slides.py | verified (PR #8, merged) |
+| 08 | step-08-paper | the paper (LaTeX): numbers, tables and references written by code/08_paper.py | PR open |
 
 Step 04 (tariff) was added to the original plan: the gap between buying and
 selling prices likely matters more for the answer than the optimiser.
@@ -87,11 +87,20 @@ Steps 02 and 03 share one branch and PR (teacher's request: the figures of
   verbally): question, data, daily swings, household buy/sell gap, the
   model, the best day, the answer, earnings by year, concentration,
   robustness, zones, claims, how it was built.
+- Step 08, agent's draft (to be reviewed by the teacher): 7-page paper.
+  The agent's view of what matters: (1) the household buy/sell gap binds,
+  not the size of price swings; (2) earnings come from a few rare days;
+  (3) prices and tariffs move the answer far more than modelling detail.
+  19 references; 4 not fully verified (gelman2014 authors, schmidt2019
+  issue/pages, steegen2016 initials/DOI/pages, eupd2026 secondary source);
+  DOIs of walawalkar2007 and sioshansi2009 left out (not confirmed).
 
 ## Open questions
 
-- Claims for the paper (step 07): which of step 06's claims, in which words,
-  and with which caveats? The teacher judges the agent's proposals.
+- Claims in the paper (step 08): the teacher judges the agent's wording,
+  in particular the Discussion section.
+- The 4 references flagged in checks/08_paper.md: confirm the missing
+  details from a library copy, or keep them as they are.
 - Grid-scale battery prices (for the wholesale claim) and a check of the
   Elisa price list close to publication; retail battery prices fall fast.
 - Distribution fees and margins are today's, applied to all years. Is that

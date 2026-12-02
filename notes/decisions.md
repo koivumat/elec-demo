@@ -253,3 +253,33 @@ Every decision, dated, with who decided and why. Analysis choices also live in
   (222 EUR/kWh) includes 2022; the plot shows the headline years; the slide
   says so. (agent, found while checking)
 - **Slide style**: Beamer, plain look, the project's colours. (agent)
+
+## 2026-12-02 (step 08, paper)
+
+- **Paper content** (teacher: "include your view of what is important;
+  brief, basic, good academic style"). Sections: introduction, related work,
+  data, household prices, model, results, robustness, discussion,
+  conclusion, appendix on reproducibility. The discussion states the agent's
+  three findings (price gap binds; rare days; prices and tariffs beat
+  modelling detail) and the limits (own use, reserves, history only).
+  (teacher asked, agent wrote)
+- **Nothing typed by hand, again.** `code/08_paper.py` writes the extra
+  numbers (`results/08_numbers.tex`), the five tables (`results/08_tab_*.tex`)
+  and the bibliography (`results/08_references.tex`); the paper reuses the
+  step 07 figures. Tests check that every macro is defined and that every
+  citation has a reference and every reference is cited. (agent)
+- **References checked and flagged** (teacher). `data/external/references.csv`
+  records for each reference whether it was verified, against which page,
+  and what was not. Details that could not be confirmed (two DOIs, issue and
+  page numbers) are left out rather than filled in from memory. Found while
+  checking: the Karttunen et al. paper has 7 authors, not the 2 named in the
+  press release; PuLP's first author is Dunning. (agent)
+- **Corrections found by reading the compiled paper.** Wrong reason for the
+  two benchmark mismatches (only SE1 is published incl. VAT); "all 41
+  variations" was wrong (24 household variations); the claim that tax
+  matters more than the battery price was too strong (without the tax the
+  break-even is still far below the battery price). (agent, found while
+  checking)
+- **Watermark** (teacher): every page of the paper carries a large grey
+  diagonal "AI-GENERATED DEMO / NOT VERIFIED -- DO NOT TRUST OR CITE"
+  behind the text (eso-pic, sized to the page). (teacher)

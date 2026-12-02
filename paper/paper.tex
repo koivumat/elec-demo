@@ -1,4 +1,8 @@
-% Paper stub. Filled in step 07; results come from results/ and figures/.
+% Paper. Numbers come from ../results/07_numbers.tex and 08_numbers.tex,
+% tables from ../results/08_tab_*.tex, references from
+% ../results/08_references.tex, figures from ../figures/07_*.pdf: all
+% written by code/07_slides.py and code/08_paper.py. Nothing is typed by hand.
+% Compile with: python run_all.py --latex
 % Fixed PDF metadata: an unchanged paper compiles to the same PDF.
 \pdfinfoomitdate=1
 \pdftrailerid{}
@@ -7,40 +11,292 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xurl}  % long URLs may break anywhere
 \usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+% Watermark on every page: this is a teaching demo written with an AI agent.
+\usepackage{xcolor}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageCenter{\makebox(0,0){\rotatebox{55}{%
+  \resizebox{0.95\paperwidth}{!}{\color{black!20}\bfseries\sffamily
+  \begin{tabular}{c}
+    {\Huge AI-GENERATED DEMO}\\[2pt]
+    {\small NOT VERIFIED -- DO NOT TRUST OR CITE}
+  \end{tabular}}}}}}
+\captionsetup{font=small,labelfont=bf}
 
-\title{What Is a Home Battery Worth Under Finnish Day-Ahead Prices?}
-\author{elec-demo}
-\date{Draft}
+\input{../results/07_numbers.tex}
+\input{../results/08_numbers.tex}
+\graphicspath{{../figures/}}
+\newcommand{\eur}{EUR}
+
+\title{What Is a Home Battery Worth?\\[0.3em]
+  \large Day-ahead arbitrage under Finnish household electricity prices}
+\author{Course demonstration, Quantitative Economics with Python}
+\date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-To be written in step 07.
+\noindent
+We ask what a household battery in Finland earns by buying electricity from
+the grid when it is cheap and selling it back when it is dear. Using
+day-ahead prices for \FirstDay--\LastDay{} and one mixed-integer linear
+programme per day, a \BatKWh{} kWh, \BatKW{} kW battery earns \eur{}
+\HouseEUR{} a year (\HeadYears) under household prices. For its discounted
+earnings to repay it, it would have to cost at most \HouseBE{} \eur{} per kWh;
+home batteries cost \PriceLow--\PriceHigh{} \eur{} per kWh. The answer holds
+in all \NHouseScen{} household variations of the assumptions: the most
+favourable reaches \MaxHouseBE{} \eur{} per kWh, 2022 included. The fees and taxes on buying take
+\FeeShare\,\% of what the battery would earn at wholesale prices, and most
+of the remainder comes from a few days with extreme prices.
 \end{abstract}
 
 \section{Introduction}
-Research question and why it matters for a Finnish household.
+
+Finnish day-ahead electricity prices swing strongly within the day, and
+households increasingly buy electricity at the hourly, and since October 2025
+quarter-hourly, spot price. A home battery could exploit these swings:
+charge in the cheap night hours, discharge into the morning and evening
+peaks. Batteries are now sold to Finnish households with this argument
+\citep{elisa2026}. We ask how much such pure grid arbitrage earns, and what
+a battery may cost for it to pay off.
+
+The question is narrow on purpose. The battery only trades with the grid;
+it does not serve the home's own consumption, and it does not sell reserve
+capacity to the system operator. That isolates the arbitrage value and makes
+the result easy to check. We answer with a break-even battery price rather
+than a profit figure, so that no battery price has to be assumed, and we
+report how the answer changes across every judgement call in the analysis.
+
+The answer is clear: under household prices, arbitrage earns tens of euros a
+year for a 10 kWh battery, a small fraction of its cost. The reason is not a
+lack of price swings but the gap between what a household pays to buy and
+what it gets for selling.
+
+\section{Related work}
+
+Studies of storage arbitrage in US markets estimate its value from historical
+prices \citep{walawalkar2007,sioshansi2009,bradbury2014}. For the Nordic
+market, \citet{zakeri2016} find that price arbitrage alone does not make
+storage profitable, while Finland is the most profitable area for it. For
+Finnish households with rooftop solar, \citet{karttunen2026} find that a
+battery used for self-consumption is not viable: its break-even cost peaks at
+185 \eur{} per kWh, against about 667 \eur{} per kWh for the system they
+study. Storage costs are expected to keep falling \citep{schmidt2019}. We
+add the case of pure grid arbitrage under the full Finnish household tariff,
+with recent quarter-hourly prices.
 
 \section{Data}
-Day-ahead prices for the Finnish bidding zone from the ENTSO-E
-Transparency Platform (\url{https://transparency.entsoe.eu}).
-Steps 01--03.
+
+Day-ahead prices come from the ENTSO-E Transparency Platform
+\citep{entsoe}, downloaded with \texttt{entsoe-py} \citep{entsoepy} for
+\NZones{} bidding zones (FI, SE1, SE3, EE, DE). Prices are hourly until 30
+September 2025 and quarter-hourly from delivery day 1 October 2025
+\citep{sdac2025}; we keep them as traded. The Finnish sample covers
+\FirstDay--\LastDay, \NDays{} days, none with missing prices. Our yearly
+mean prices match \NBenchExact{} of \NBench{} published figures to within
+0.01 \eur/MWh (Table~\ref{tab:bench}); the others differ by at most
+\BenchMaxDiff{} \eur/MWh (a figure published in coarse units including VAT, and
+a secondary source that does not say how it averages).
+
+\begin{table}[t]
+  \centering\small
+  \caption{Yearly mean day-ahead price (\eur/MWh), published and ours (time-weighted,
+    local calendar year). Sources and links in the repository (\texttt{notes/sources.md});
+    e.g.\ \citet{bnetza2026}.}
+  \label{tab:bench}
+  \input{../results/08_tab_benchmarks.tex}
+\end{table}
+
+Figure~\ref{fig:profile} shows the daily shape. Prices are lowest around
+\CheapHour{}:00 and peak around \MorningPeak{}:00 and \EveningPeak{}:00
+(Helsinki time). On an average day of \HeadYears, the two dearest hours cost
+\SpreadTwo{} \eur/MWh more than the two cheapest.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\textwidth]{07_hour_profile.pdf}
+  \caption{Mean Finnish day-ahead price by hour of day, one line per year.}
+  \label{fig:profile}
+\end{figure}
 
 \section{Household prices}
-From the day-ahead price to what a household pays and receives. Step 04.
 
-\section{Battery model}
-One-day optimisation of charging and discharging. Step 05.
+A household buys at
+\[
+  p^{\text{buy}}_t = \big(p_t + m^{\text{buy}} + f^{\text{dist}}_t + \tau_t\big)\,(1 + v_t)
+\]
+and sells at $p^{\text{sell}}_t = p_t - m^{\text{sell}}$, where $p_t$ is the
+spot price, $m$ the retailer's margins, $f^{\text{dist}}$ the distribution
+fee, $\tau$ the electricity tax and $v$ the VAT rate (Table~\ref{tab:tariff}).
+A private household pays no VAT or electricity tax on what it sells, and
+small producers pay no feed-in fee. At a spot price of zero, buying costs
+\Gap{} \eur/MWh more than selling pays: more than the typical daily swing.
+A trade pays only when the swing exceeds this gap plus the round-trip losses.
+
+We compare three price regimes: \emph{household} (the formula above);
+\emph{household without electricity tax}, as if the rule for registered
+storage applied, under which the tax falls on electricity taken out for
+consumption rather than on charging \citep{verostorage2019} (whether a
+household battery can qualify is not clear from that guidance); and
+\emph{wholesale}, spot price both ways.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Parts of the household buying and selling prices (excluding VAT where applicable).}
+  \label{tab:tariff}
+  \input{../results/08_tab_tariff.tex}
+\end{table}
+
+\section{Model}
+
+Each day is planned with that day's prices, which are known the day before.
+For intervals $t$ of length $\Delta_t$, the battery chooses charging power
+$c_t$, discharging power $d_t$, stored energy $s_t$ and a binary mode $u_t$:
+\begin{align*}
+  \max_{c,\,d,\,s,\,u} \; & \sum_t \big(p^{\text{sell}}_t d_t - p^{\text{buy}}_t c_t\big)\,\Delta_t \\
+  \text{s.t.} \; & s_{t+1} = s_t + \eta\, c_t \Delta_t - d_t \Delta_t/\eta, \qquad 0 \le s_t \le E, \\
+  & 0 \le c_t \le P u_t, \qquad 0 \le d_t \le P (1 - u_t), \qquad u_t \in \{0,1\}, \qquad s_0 = s_T = 0,
+\end{align*}
+with $E = \BatKWh$ kWh, $P = \BatKW$ kW and round-trip efficiency
+$\eta^2 = \RoundTrip\,\%$. The binary stops the battery from charging and
+discharging at once, which would otherwise pay when prices are negative.
+Days on which no trade can pay (the best selling price after losses is below
+the cheapest buying price) are not solved: doing nothing is optimal. We solve
+\NDays{} daily problems with PuLP \citep{dunning2011} and HiGHS
+\citep{huangfu2018}.
+
+The \emph{break-even battery price} is the price per kWh at which the
+discounted earnings over the battery's life repay it: mean yearly earnings
+times the annuity factor (\Annuity{} for \Life{} years at \Rate\,\%), divided
+by $E$.
 
 \section{Results}
 
+Table~\ref{tab:results} gives the answer. Under household prices the battery
+earns \eur{} \HouseEUR{} a year in \HeadYears{} and may cost at most \HouseBE{}
+\eur{} per kWh. Without the electricity tax it may cost \NoTaxBE, and at
+wholesale prices \WholeBE{} (\WholeBEtwo{} with 2022 included). Home
+batteries cost \PriceLow--\PriceHigh{} \eur{} per kWh
+\citep{elisa2026,karttunen2026,eupd2026}. The fees and taxes take
+\FeeShare\,\% of the wholesale earnings. Including the crisis year 2022
+doubles the household earnings to \eur{} \HouseEURtwo{} a year
+(Figure~\ref{fig:yearly}).
+
+\begin{table}[t]
+  \centering\small
+  \caption{Earnings and break-even battery price, \BatKWh{} kWh / \BatKW{} kW battery, FI.}
+  \label{tab:results}
+  \input{../results/08_tab_results.tex}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\textwidth]{07_yearly_earnings.pdf}
+  \caption{Battery earnings per year under the three price regimes.}
+  \label{fig:yearly}
+\end{figure}
+
+The earnings are concentrated. Under household prices the battery trades on
+\TradedShare\,\% of days, and the best 10\,\% of days bring \TopShare\,\% of
+the earnings (Figure~\ref{fig:concentration}). The best single day,
+\BestDay, earned \eur{} \BestDayEUR{} in two cycles.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\textwidth]{07_concentration.pdf}
+  \caption{Cumulative share of household earnings, best days first (\HeadYears).}
+  \label{fig:concentration}
+\end{figure}
+
 \section{Robustness}
-How the answer changes with the analysis choices. Step 06.
+
+We rerun the analysis for every alternative of every judgement call, one at a
+time, in the spirit of a multiverse analysis
+\citep{steegen2016} that guards against the garden of forking paths
+\citep{gelman2014}; for a most and a least favourable household case; and
+at wholesale prices in every zone, \NScen{} variations in all
+(Table~\ref{tab:robust}). In all \NHouseScen{} household cases, with or
+without 2022, the break-even price stays at or below \MaxHouseBE{} \eur{} per
+kWh, at least \ShortBy{} times below the cheapest home battery. The wear
+cost, the distribution fee and the retail margin matter most; modelling
+details (start level, linear or mixed-integer model, planning day, time
+resolution) move the answer by at most \ModelShift\,\%.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Break-even battery price (\eur/kWh, \HeadYears) when one choice changes;
+    \HouseBE{} as chosen now.}
+  \label{tab:robust}
+  \input{../results/08_tab_robustness.tex}
+\end{table}
+
+At wholesale prices, the Finnish break-even price is \WholeFIBE{} \eur{} per
+kWh, or \WholeWearBE{} with a wear cost of 0.02 \eur{} per kWh discharged
+(Table~\ref{tab:zones}). Only in \TopZone{}, where prices swing most, does it
+exceed the price of a home battery (\TopZoneBE).
+
+\begin{table}[t]
+  \centering\small
+  \caption{Break-even battery price at wholesale prices, by zone (\eur/kWh, \HeadYears).}
+  \label{tab:zones}
+  \input{../results/08_tab_zones.tex}
+\end{table}
+
+\section{Discussion}
+
+Three findings matter most in our view.
+
+\emph{The binding constraint is the price gap, not the price swings or the
+optimisation.} Buying costs a household \Gap{} \eur/MWh more than selling
+pays, more than a typical daily swing. No improvement in the battery or the
+scheduling can overcome that. Nor can a single fee: without the electricity
+tax the battery may still cost only \NoTaxBE{} \eur{} per kWh. Distribution
+fees, VAT and margins on stored electricity together decide this use.
+
+\emph{The earnings come from rare days.} With most of the money earned on a
+tenth of the days, and a mean that doubles when 2022 is included, a
+historical average says little about a normal year and nothing certain about the
+future. An investor would face a highly uncertain return even where the mean
+looks acceptable.
+
+\emph{Getting prices and tariffs right matters more than modelling detail.}
+The model choices barely move the answer, while the tariff moves it several
+fold. For a teaching example this is the useful lesson: effort belongs in the
+data and in the institutional detail.
+
+The results do not cover a battery serving the home's own consumption, where
+discharging saves the full buying price; \citet{karttunen2026} find that case
+unprofitable too. Nor do they cover reserve markets, which battery sellers
+cite as a main source of income \citep{elisa2026}; this is the most important
+extension. The prices are historical, distribution fees and margins are
+today's applied to every year, and one battery does not move prices.
 
 \section{Conclusion}
+
+Under Finnish household prices, a battery that only trades with the grid does
+not pay for itself: it would need to cost about a tenth of what home
+batteries cost. The gap between buying and selling prices, not a lack of
+price swings, is the reason.
+
+\appendix
+\section{Reproducibility}
+
+All data, code and outputs are in one repository. A single command reruns
+every step from the raw prices to this paper; every judgement call is a
+registered choice with alternatives, and every step writes a check report
+that compares expected with observed values. The code was written by an AI
+agent and each step was checked and approved by a person.
+
+{\sloppy\small
+\input{../results/08_references.tex}}
 
 \end{document}
