@@ -2,8 +2,9 @@
 
 Read this first in every session. If it disagrees with git, git wins.
 
-Last updated: step 06 (branch `step-06-robustness`, PR open, waiting for the
-teacher's approval). Steps 00-05 verified.
+Last updated: step 07 slides (branch `step-07-slides`, PR open, waiting
+for the teacher's approval). Steps 00-06 verified (06 merged by the teacher;
+not tagged yet).
 
 Workflow since 2026-11-30: the agent runs, commits, pushes and, after the
 teacher's approval in the chat, merges; the teacher deletes the branch and
@@ -19,8 +20,9 @@ tags on GitHub (see notes/dev-loop.md).
 | 03 | step-02-03-process-describe | yearly prices, daily spreads, upper bound of battery earnings, hour profile; comparison of all zones; figures | verified (`verified-02-03-process-describe`); published benchmarks added by fix-external-benchmarks (PR #4, merged) |
 | 04 | step-04-05-tariff-battery | household buy and sell prices: VAT, electricity tax, distribution fee, margins (sources in data/external) | verified (`verified-04-05-tariff-battery`) |
 | 05 | step-04-05-tariff-battery | one-day battery MILP (PuLP + HiGHS) over every day; tariffs compared; break-even battery price | verified (`verified-04-05-tariff-battery`) |
-| 06 | step-06-robustness | sweep every choice, combined bounds, zones; claims with computed verdicts | PR open |
-| 07 | step-07-paper | paper and slides with results | planned |
+| 06 | step-06-robustness | sweep every choice, combined bounds, zones; claims with computed verdicts | verified (PR #7, merged; tag later) |
+| 07 | step-07-slides | Beamer slides: figures and numbers written by code/07_slides.py | PR open |
+| 08 | step-08-paper | the paper (LaTeX), same numbers and figures | planned |
 
 Step 04 (tariff) was added to the original plan: the gap between buying and
 selling prices likely matters more for the answer than the optimiser.
@@ -81,6 +83,10 @@ Steps 02 and 03 share one branch and PR (teacher's request: the figures of
   wholesale: 683 (536 with wear 0.02), above 500. Fees and taxes take 80 %
   of the earnings. Modelling details move the answer by at most 9 %; the
   tariff, wear cost, distribution fee and buy margin matter most.
+- Step 07: 14 slides, minimal wording (teacher's request: room to present
+  verbally): question, data, daily swings, household buy/sell gap, the
+  model, the best day, the answer, earnings by year, concentration,
+  robustness, zones, claims, how it was built.
 
 ## Open questions
 
