@@ -1,0 +1,42 @@
+group,label,changes,years,eur_per_year,break_even,eur_per_year_incl_2022,break_even_incl_2022,cycles_per_year,days_traded_share,top10_share
+now,as chosen now,-,2023 2024 2025,59.1233,65.7355,117.0447,130.1348,82.4155,0.2555,0.8328
+one choice,tariff = household_no_tax,tariff=household_no_tax,2023 2024 2025,91.4905,101.7227,161.5724,179.6424,131.1762,0.3859,0.6755
+one choice,tariff = wholesale,tariff=wholesale,2023 2024 2025,294.5379,327.4786,402.7619,447.8062,695.2647,0.9991,0.3642
+one choice,distribution_tariff = caruna_night,distribution_tariff=caruna_night,2023 2024 2025,80.1885,89.1567,146.9135,163.3441,111.5552,0.3431,0.7155
+one choice,distribution_tariff = oulu_general,distribution_tariff=oulu_general,2023 2024 2025,81.5218,90.6391,148.3786,164.9731,115.4701,0.3495,0.7164
+one choice,distribution_tariff = pks_general,distribution_tariff=pks_general,2023 2024 2025,57.3324,63.7444,114.4083,127.2036,78.4977,0.2445,0.8437
+one choice,buy_margin = 0,buy_margin=0,2023 2024 2025,63.7274,70.8546,123.6813,137.5136,89.3855,0.2746,0.8056
+one choice,buy_margin = 2.41,buy_margin=2.41,2023 2024 2025,41.4791,46.1181,89.1731,99.1461,51.1024,0.1688,0.9379
+one choice,sell_margin = 0,sell_margin=0,2023 2024 2025,61.6609,68.557,120.7276,134.2296,86.821,0.2628,0.8173
+one choice,sell_margin = 0.60,sell_margin=0.60,2023 2024 2025,56.7411,63.087,113.5219,126.218,76.7513,0.2409,0.8475
+one choice,roundtrip_efficiency = 0.85,roundtrip_efficiency=0.85,2023 2024 2025,52.172,58.0069,103.7972,115.4057,68.3794,0.2263,0.8669
+one choice,roundtrip_efficiency = 0.95,roundtrip_efficiency=0.95,2023 2024 2025,66.6576,74.1125,130.9322,145.5755,94.5251,0.2792,0.7983
+one choice,battery_kwh = 5,battery_kwh=5,2023 2024 2025,36.8286,81.895,67.3968,149.8687,95.5639,0.2555,0.814
+one choice,battery_kwh = 20,battery_kwh=20,2023 2024 2025,85.5095,47.5364,185.8532,103.3194,62.7936,0.2555,0.8618
+one choice,battery_kw = 2.5,battery_kw=2.5,2023 2024 2025,42.7547,47.5364,92.9266,103.3194,62.7936,0.2555,0.8618
+one choice,battery_kw = 10,battery_kw=10,2023 2024 2025,73.6573,81.895,134.7936,149.8687,95.564,0.2555,0.814
+one choice,wear_cost = 0.02,wear_cost=0.02,2023 2024 2025,45.653,50.7587,96.0534,106.7959,55.2629,0.1788,0.9149
+one choice,wear_cost = 0.05,wear_cost=0.05,2023 2024 2025,31.6961,35.241,71.9414,79.9872,37.7425,0.1232,0.9882
+one choice,soc_start = half,soc_start=half,2023 2024 2025,53.6989,59.7045,90.9642,101.1375,71.0462,0.281,0.8241
+one choice,forbid_simultaneous = no,forbid_simultaneous=no,2023 2024 2025,59.7502,66.4326,117.5149,130.6577,83.0988,0.2555,0.8345
+one choice,planning_day = market,planning_day=market,2023 2024 2025,56.6045,62.9351,113.9666,126.7124,80.2006,0.2464,0.8424
+one choice,price_resolution = hourly,price_resolution=hourly,2023 2024 2025,58.5792,65.1306,116.6366,129.6811,81.6456,0.2509,0.8364
+one choice,price_resolution = 15min,price_resolution=15min,2023 2024 2025,59.1615,65.778,117.0734,130.1667,82.4572,0.2555,0.8329
+one choice,known_anomalies = drop,known_anomalies=drop,2024 2025,66.7287,74.1915,141.4221,157.2386,87.8095,0.2668,0.8003
+combined,favourable for the household,"battery_kw=10, buy_margin=0, distribution_tariff=caruna_night, roundtrip_efficiency=0.95, sell_margin=0, wear_cost=0",2023 2024 2025,119.5416,132.911,199.4935,221.8046,156.1093,0.4033,0.639
+combined,unfavourable for the household,"battery_kw=2.5, buy_margin=2.41, distribution_tariff=pks_general, roundtrip_efficiency=0.85, sell_margin=0.60, wear_cost=0.05",2023 2024 2025,13.2134,14.6912,35.1232,39.0514,14.04,0.0721,1.0
+zone,"FI, wholesale, wear 0","bidding_zone=FI, tariff=wholesale, wear_cost=0",2023 2024 2025,294.5379,327.4786,402.7619,447.8062,695.2647,0.9991,0.3642
+zone,"FI, wholesale, wear 0.02","bidding_zone=FI, tariff=wholesale, wear_cost=0.02",2023 2024 2025,204.8206,227.7275,307.0574,341.3984,333.9734,0.7555,0.4535
+zone,"SE1, wholesale, wear 0","bidding_zone=SE1, tariff=wholesale, wear_cost=0",2023 2024 2025,101.0241,112.3226,121.7769,135.3962,631.6537,0.9918,0.3863
+zone,"SE1, wholesale, wear 0.02","bidding_zone=SE1, tariff=wholesale, wear_cost=0.02",2023 2024 2025,42.0491,46.7518,62.2179,69.1762,154.3937,0.4288,0.6614
+zone,"SE3, wholesale, wear 0","bidding_zone=SE3, tariff=wholesale, wear_cost=0",2023 2024 2025,239.9981,266.8392,351.6439,390.9714,645.2883,1.0,0.3071
+zone,"SE3, wholesale, wear 0.02","bidding_zone=SE3, tariff=wholesale, wear_cost=0.02",2023 2024 2025,149.9087,166.6743,257.5477,286.3515,346.2363,0.7965,0.403
+zone,"EE, wholesale, wear 0","bidding_zone=EE, tariff=wholesale, wear_cost=0",2023 2024 2025,614.0306,682.703,699.6286,777.8742,787.0537,1.0,0.2558
+zone,"EE, wholesale, wear 0.02","bidding_zone=EE, tariff=wholesale, wear_cost=0.02",2023 2024 2025,482.5151,536.4789,567.7754,631.2747,578.1658,0.9854,0.2893
+zone,"DE, wholesale, wear 0","bidding_zone=DE, tariff=wholesale, wear_cost=0",2023 2024 2025,415.4232,461.8836,484.0097,538.1407,656.5922,1.0,0.2326
+zone,"DE, wholesale, wear 0.02","bidding_zone=DE, tariff=wholesale, wear_cost=0.02",2023 2024 2025,301.9439,335.7129,369.6582,411.0004,500.2393,0.9845,0.2757
+economics,lifetime_years = 10,lifetime_years=10,2023 2024 2025,59.1233,47.9543,117.0447,94.9337,82.4155,0.2555,0.8328
+economics,lifetime_years = 20,lifetime_years=20,2023 2024 2025,59.1233,80.3504,117.0447,159.0675,82.4155,0.2555,0.8328
+economics,discount_rate = 0,discount_rate=0,2023 2024 2025,59.1233,88.6849,117.0447,175.567,82.4155,0.2555,0.8328
+economics,discount_rate = 0.08,discount_rate=0.08,2023 2024 2025,59.1233,50.6064,117.0447,100.1841,82.4155,0.2555,0.8328
+economics,headline_from = 2022,headline_from=2022,2022 2023 2024 2025,117.0447,130.1348,117.0447,130.1348,120.4511,0.3669,0.6756
