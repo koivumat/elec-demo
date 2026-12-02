@@ -71,3 +71,14 @@ industry statistics) to news and aggregators.
 - Secondary sources may average differently and not say how (FI 2025).
   Prefer the regulator or the exchange; the German regulator matches us to
   the cent.
+
+## Academic and other references (step 08)
+
+All in `data/external/references.csv`, with how each was checked; the check
+report `checks/08_paper.md` lists those not fully verified.
+
+## Lessons (references)
+
+- A press release may name only some authors (Karttunen et al.: 2 of 7).
+- Software is often cited with the wrong author order (PuLP: Dunning first).
+- A DOI remembered is not a DOI verified: if no page shows it, leave it out.
