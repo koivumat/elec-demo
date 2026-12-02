@@ -235,3 +235,21 @@ Every decision, dated, with who decided and why. Analysis choices also live in
   the claim therefore uses what the battery earned on that day itself. The
   report says so next to the table. (agent, found while checking the
   report)
+
+## 2026-12-02 (step 07, slides)
+
+- **Slides first, the paper as a separate step 08** (teacher: "first
+  slides"). Branch `step-07-slides`. (teacher asked, agent named)
+- **Minimal wording** (teacher): one message per slide in the title, a
+  figure, and one small grey line of detail; the speaker carries the rest.
+  (teacher)
+- **Nothing typed by hand.** `code/07_slides.py` writes every number on the
+  slides as a LaTeX macro (`results/07_numbers.tex`) and redraws the figures
+  as slide-sized PDFs (`figures/07_*.pdf`; pdflatex cannot include SVG). The
+  check report lists each number with the file and column it comes from. A
+  test checks that every macro the slides use is defined. (agent)
+- **Robustness slide** leaves out scenarios averaged over other years
+  (known_anomalies=drop), as flagged in step 06. The slide's "best case"
+  (222 EUR/kWh) includes 2022; the plot shows the headline years; the slide
+  says so. (agent, found while checking)
+- **Slide style**: Beamer, plain look, the project's colours. (agent)

@@ -148,6 +148,8 @@ Everything must stay readable for students new to git, tests and the terminal.
 
 - Commit data files under 50 MB. Every Parquet file is described (columns,
   types, rows, time zone) in its step's check report.
+- Numbers in the slides and the paper are never typed by hand: a step script
+  writes them as LaTeX macros from the results (e.g. `results/07_numbers.tex`).
 - Compiled PDFs are committed as a backup. LaTeX sources set fixed PDF
   metadata so an unchanged document compiles to the same file.
 - Data source attribution (ENTSO-E Transparency Platform) appears in the

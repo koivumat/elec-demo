@@ -1,18 +1,41 @@
-% Slides stub. Filled in step 07.
+% Slides. Numbers come from ../results/07_numbers.tex and figures from
+% ../figures/07_*.pdf, both written by code/07_slides.py: nothing is typed
+% by hand. Compile with: python run_all.py --latex
 % Fixed PDF metadata: unchanged slides compile to the same PDF.
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=-1
-\documentclass[aspectratio=169]{beamer}
+\documentclass[aspectratio=169,11pt]{beamer}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
+\usepackage{textcomp}
 \usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
 
-\title{What Is a Home Battery Worth?}
-\subtitle{Finnish day-ahead prices, step by step}
-\author{elec-demo}
-\date{Draft}
+\input{../results/07_numbers.tex}
+\graphicspath{{../figures/}}
+
+% A plain look: the figures and the speaker carry the story.
+\definecolor{accent}{HTML}{257DE0}
+\definecolor{ink}{HTML}{333333}
+\definecolor{soft}{HTML}{8A8A8A}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{title}{fg=ink}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{\textbullet}
+\setbeamertemplate{footline}{\hfill\textcolor{soft}{\scriptsize\insertframenumber}\hspace{1em}\vspace{0.6em}}
+\newcommand{\eur}{\texteuro}
+\newcommand{\foot}[1]{\par\vfill{\small\textcolor{soft}{#1}}}
+
+\title{What is a home battery worth?}
+\subtitle{Day-ahead electricity prices in Finland}
+\author{Quantitative economics with Python}
+\date{}
 
 \begin{document}
 
@@ -21,17 +44,124 @@
 \end{frame}
 
 \begin{frame}{The question}
+  \Large
   \begin{itemize}
-    \item Buy electricity when it is cheap, store it, use or sell it when it is expensive
-    \item How much is that worth in Finland, after taxes and fees?
+    \item Buy electricity when cheap, sell when dear
+    \item A Finnish household battery, trading only with the grid
+    \item What does it earn? What may it cost?
   \end{itemize}
 \end{frame}
 
-\begin{frame}{How we work}
+\begin{frame}{Data: day-ahead prices, ENTSO-E}
+  \includegraphics[width=\textwidth]{07_zone_prices.pdf}
+  \foot{\NZones\ zones \textbullet\ hourly, 15-minute from 1 Oct 2025 \textbullet\
+    FI: \FirstDay\ -- \LastDay, \NDays\ days, none missing \textbullet\
+    yearly means match published figures}
+\end{frame}
+
+\begin{frame}{Prices swing within the day}
+  \includegraphics[width=\textwidth]{07_hour_profile.pdf}
+  \foot{FI. Two dearest minus two cheapest hours: \SpreadTwo\ \eur/MWh on an average day, \HeadYears}
+\end{frame}
+
+\begin{frame}{A household buys dear and sells cheap}
+  \[
+    \text{buy} = (\text{spot} + \text{margin} + \text{distribution} + \text{tax}) \times (1 + \text{VAT})
+    \qquad
+    \text{sell} = \text{spot} - \text{margin}
+  \]
+  \includegraphics[width=\textwidth]{07_example_day.pdf}
+  \foot{Gap: \Gap\ \eur/MWh, more than the typical daily swing}
+\end{frame}
+
+\begin{frame}{Model: one optimisation per day}
+  \[
+    \max_{c,\,d,\,s,\,u} \; \sum_t \big( p^{\text{sell}}_t d_t - p^{\text{buy}}_t c_t \big)\, \Delta_t
+  \]
+  \vspace{-1.2em}
+  \begin{align*}
+    s_{t+1} &= s_t + \eta\, c_t \Delta_t - d_t \Delta_t / \eta
+      && \text{stored energy} \\
+    0 \le s_t \le E, \quad 0 \le c_t &\le P\,u_t, \quad 0 \le d_t \le P\,(1 - u_t)
+      && u_t \in \{0, 1\} \\
+    s_0 = s_T &= 0
+      && \text{empty at midnight}
+  \end{align*}
+  \foot{$E = \BatKWh$ kWh, $P = \BatKW$ kW, $\eta^2 = \RoundTrip$\,\% \textbullet\
+    prices known a day ahead \textbullet\ \NDays\ days \textbullet\ PuLP + HiGHS}
+\end{frame}
+
+\begin{frame}{The best day: \BestDay}
+  \includegraphics[width=\textwidth]{07_best_day.pdf}
+  \foot{Two cycles, \eur\,\BestDayEUR}
+\end{frame}
+
+\begin{frame}{Answer: \eur\,\HouseEUR\ a year}
+  \centering\large
+  \begin{tabular}{lrr}
+    \toprule
+    prices & \eur\ a year & battery may cost \\
+    \midrule
+    household & \HouseEUR & \HouseBE\ \eur/kWh \\
+    household, no electricity tax & \NoTaxEUR & \NoTaxBE\ \eur/kWh \\
+    wholesale (spot both ways) & \WholeEUR & \WholeBE\ \eur/kWh \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{1.5em}
+  Home batteries cost \PriceLow--\PriceHigh\ \eur/kWh
+  \foot{\BatKWh\ kWh battery \textbullet\ \HeadYears\ \textbullet\ \Life\ years, \Rate\,\% discount rate}
+\end{frame}
+
+\begin{frame}{Fees take \FeeShare\,\% of the earnings}
+  \includegraphics[width=\textwidth]{07_yearly_earnings.pdf}
+  \foot{2022 was exceptional: with it, \eur\,\HouseEURtwo\ a year}
+\end{frame}
+
+\begin{frame}{A few days earn it all}
+  \includegraphics[width=\textwidth]{07_concentration.pdf}
+  \foot{Best 10\,\% of days: \TopShare\,\% of earnings \textbullet\ trades on \TradedShare\,\% of days}
+\end{frame}
+
+\begin{frame}{No single assumption closes the gap}
+  \includegraphics[width=\textwidth]{07_robustness.pdf}
+  \foot{\NScen\ variations, \HeadYears\ \textbullet\ best case, 2022 included: \MaxHouseBE\ \eur/kWh}
+\end{frame}
+
+\begin{frame}{Without fees: only \TopZone\ swings enough}
+  \includegraphics[width=\textwidth]{07_zones.pdf}
+  \foot{Wholesale prices, no wear cost \textbullet\ \TopZone: \TopZoneBE\ \eur/kWh}
+\end{frame}
+
+\begin{frame}{What we can claim}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Supported}
+      \begin{itemize}
+        \item[$\checkmark$] Grid arbitrage does not pay a household:
+          \ShortBy$\times$ short
+        \item[$\checkmark$] Fees and taxes are the main reason
+        \item[$\checkmark$] Earnings hinge on rare extreme days
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Not shown}
+      \begin{itemize}
+        \item Battery for the home's own use
+        \item Reserve markets (FCR)
+        \item Future prices
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{How this was built}
+  \Large
   \begin{itemize}
-    \item An AI agent writes the code; a person runs and checks every step
-    \item One step = one pull request = one check report
-    \item Every judgement call is a registered choice we can vary
+    \item An AI agent writes the code; a person checks every step
+    \item Each step: a check report, EXPECT next to SEE
+    \item Every judgement call: a registered choice
+    \item One command reruns everything
   \end{itemize}
 \end{frame}
 
