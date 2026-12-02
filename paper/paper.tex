@@ -20,6 +20,15 @@
 \usepackage{xurl}  % long URLs may break anywhere
 \usepackage[hidelinks]{hyperref}
 \usepackage{caption}
+% Watermark on every page: this is a teaching demo written with an AI agent.
+\usepackage{xcolor}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageCenter{\makebox(0,0){\rotatebox{55}{%
+  \resizebox{0.95\paperwidth}{!}{\color{black!20}\bfseries\sffamily
+  \begin{tabular}{c}
+    {\Huge AI-GENERATED DEMO}\\[2pt]
+    {\small NOT VERIFIED -- DO NOT TRUST OR CITE}
+  \end{tabular}}}}}}
 \captionsetup{font=small,labelfont=bf}
 
 \input{../results/07_numbers.tex}

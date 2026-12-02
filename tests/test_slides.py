@@ -16,7 +16,10 @@ BUILT_IN = {"documentclass", "usepackage", "input", "graphicspath", "definecolor
             # paper
             "maketitle", "noindent", "section", "label", "ref", "citep", "citet",
             "caption", "captionsetup", "emph", "texttt", "align", "appendix",
-            "sloppy", "url", "geometry", "mathrm", "cdot", "eg", "tau"}
+            "sloppy", "url", "geometry", "mathrm", "cdot", "eg", "tau",
+            # watermark
+            "AddToShipoutPictureBG", "AtPageCenter", "makebox",
+            "rotatebox", "resizebox", "paperwidth", "color", "sffamily", "Huge"}
 
 
 def test_every_macro_on_the_slides_is_defined():

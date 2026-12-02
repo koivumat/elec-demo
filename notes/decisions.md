@@ -280,3 +280,6 @@ Every decision, dated, with who decided and why. Analysis choices also live in
   matters more than the battery price was too strong (without the tax the
   break-even is still far below the battery price). (agent, found while
   checking)
+- **Watermark** (teacher): every page of the paper carries a large grey
+  diagonal "AI-GENERATED DEMO / NOT VERIFIED -- DO NOT TRUST OR CITE"
+  behind the text (eso-pic, sized to the page). (teacher)
