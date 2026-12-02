@@ -1,0 +1,5 @@
+label,eur_per_kwh,what,calculation,source,url,accessed
+Elisa 28 kWh,499.96,Finnish retail offer incl. installation,(12499 hardware + 1499 lowest installation) / 28 kWh,Elisa Kotiakku price list,https://elisa.fi/kotiakku/,2026-12-02
+Elisa 14 kWh,621.29,Finnish retail offer incl. installation,(7199 hardware + 1499 lowest installation) / 14 kWh,Elisa Kotiakku price list,https://elisa.fi/kotiakku/,2026-12-02
+Turku study system,666.67,13.5 kWh battery incl. installation (study assumption),9000 EUR / 13.5 kWh,University of Turku press release 28.5.2026 (Journal of Energy Storage doi 10.1016/j.est.2026.121301),https://www.sttinfo.fi/tiedote/72081637/kotiakut-eivat-ole-viela-taloudellisesti-kannattavia-suomessa-oman-aurinkosahkon-varastointiin,2026-12-02
+EUPD Europe average,711,average selling price of residential storage up to 20 kWh in Europe,as published,EUPD Research EES report via Balkan Green Energy News (updated 2.6.2026),https://balkangreenenergynews.com/price-of-residential-battery-storage-in-europe-drops-over-50-in-two-years/,2026-12-02

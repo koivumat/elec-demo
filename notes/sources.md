@@ -38,6 +38,14 @@ industry statistics) to news and aggregators.
 | EUR/SEK (benchmarks) | [Suomen Pankki](https://suomenpankki.fi/en/statistics/interest-rates-and-exchange-rates/exchange-rates/average-annual-exchange-rates-for-the-year-2024) |
 | home batteries earn mainly from reserves (sellers' estimates) | [Taloustaito: Kotiakusta rahasampo vai riskibisnes?](https://www.taloustaito.fi/koti/kotiakusta-rahasampo-vai-sittenkin-riskibisnes/) |
 
+## Installed home battery prices (step 06): `data/external/battery_prices.csv`
+
+| what | source |
+|---|---|
+| Elisa Kotiakku 14-42 kWh, hardware prices and installation from 1499 EUR; also estimates FCR-D reserve income | [Elisa](https://elisa.fi/kotiakku/) |
+| University of Turku / Turku UAS study: 13.5 kWh for 9000 EUR installed; solar self-consumption break-even at most 185 EUR/kWh | [press release 28.5.2026](https://www.sttinfo.fi/tiedote/72081637/kotiakut-eivat-ole-viela-taloudellisesti-kannattavia-suomessa-oman-aurinkosahkon-varastointiin), Journal of Energy Storage, doi 10.1016/j.est.2026.121301 |
+| EUPD Research: European average 711 EUR/kWh for residential storage up to 20 kWh, -46.6 % since H1 2023 | [Balkan Green Energy News](https://balkangreenenergynews.com/price-of-residential-battery-storage-in-europe-drops-over-50-in-two-years/) (the article's period labels are inconsistent) |
+
 ## Other useful sources (not in the table)
 
 - [Energiateollisuus: Sähkövuosi 2025 (PDF)](https://energia.fi/wp-content/uploads/2026/01/Sahkovuosi-2025_v1.pdf):
