@@ -58,7 +58,10 @@ def price_band(ax, prices, vertical=True):
 
 
 def figure_break_even(table, now, prices, path):
-    t = table.sort_values("break_even", kind="stable")
+    t = table.sort_values("break_even", kind="stable").copy()
+    now_years = table.loc[table["group"] == "now", "years"].iloc[0]
+    other = t["years"] != now_years  # averaged over other years: not comparable
+    t.loc[other, "label"] = t.loc[other, "label"] + " (years " + t.loc[other, "years"] + ")"
     fig, ax = plt.subplots(figsize=(8, 0.22 * len(t) + 1.4))
     y = np.arange(len(t))
     low, high = price_band(ax, prices)
@@ -218,13 +221,17 @@ def main():
                 "below), but the gap is large enough that the conclusion does not "
                 "depend on them.")
         if len(whole_fi) and best_zone is not None:
-            text += (f" The price swings themselves are not the problem: without fees, "
-                     f"the same battery in {base['bidding_zone']} would come to "
-                     f"{fmt(whole_fi.iloc[0]['break_even'])} EUR/kWh "
-                     f"({fmt(whole_fi.iloc[0]['break_even_incl_2022'])} with 2022), and "
-                     f"in {best_zone['label'].split(',')[0]} to "
+            w, w22 = whole_fi.iloc[0]["break_even"], whole_fi.iloc[0]["break_even_incl_2022"]
+            fi_short = max(w, w22) < low
+            text += (f" Without fees, the same battery in {base['bidding_zone']} would "
+                     f"come to {fmt(w)} EUR/kWh ({fmt(w22)} with 2022), "
+                     + (f"still below the cheapest home battery ({fmt(low)}): there the "
+                        "price swings alone are not quite large enough either. "
+                        if fi_short else
+                        f"at or above the cheapest home battery ({fmt(low)}). ")
+                     + f"In {best_zone['label'].split(',')[0]} it would come to "
                      f"{fmt(best_zone['break_even'])}"
-                     + (f", above the cheapest home battery ({fmt(low)})."
+                     + (", above that price: large enough swings do exist."
                         if best_zone["break_even"] >= low else "."))
         text += (" The two findings worth teaching are why: the fees and taxes on "
                  "buying swallow most of the price swings, and what is left comes from "
